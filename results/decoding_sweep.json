@@ -1,92 +1,122 @@
 {
-  "grounded penalty=1.05 window=256": {
-    "strict_json": 0.85,
-    "cleaned_json": 0.85,
-    "truncated": 3,
-    "rouge_l": 0.2858,
-    "rouge_l_any_format": 0.2954,
-    "unsupported_facts_per_note": 0.1,
-    "drug_recall": 0.7826,
-    "median_words": 381.5
+  "base penalty=1.0 window=256": {
+    "strict_json": 0.0,
+    "five_fields_any_shape": 0.55,
+    "truncated": 7,
+    "rouge_l": 0.0,
+    "rouge_l_content": 0.1628,
+    "unsupported_facts_per_note": 2.4,
+    "drug_recall": 0.7174,
+    "median_words": 157.0
   },
-  "grounded penalty=1.1 window=256": {
-    "strict_json": 1.0,
-    "cleaned_json": 1.0,
+  "base penalty=1.05 window=256": {
+    "strict_json": 0.0,
+    "five_fields_any_shape": 0.85,
     "truncated": 0,
-    "rouge_l": 0.295,
-    "rouge_l_any_format": 0.295,
+    "rouge_l": 0.0,
+    "rouge_l_content": 0.2012,
+    "unsupported_facts_per_note": 0.15,
+    "drug_recall": 0.8261,
+    "median_words": 88.0
+  },
+  "base penalty=1.1 window=256": {
+    "strict_json": 0.0,
+    "five_fields_any_shape": 0.95,
+    "truncated": 0,
+    "rouge_l": 0.0,
+    "rouge_l_content": 0.187,
     "unsupported_facts_per_note": 0.2,
     "drug_recall": 0.8478,
-    "median_words": 325.5
+    "median_words": 93.5
   },
-  "grounded penalty=1.15 window=256": {
-    "strict_json": 0.8,
-    "cleaned_json": 0.8,
+  "base penalty=1.15 window=256": {
+    "strict_json": 0.0,
+    "five_fields_any_shape": 0.9,
     "truncated": 0,
-    "rouge_l": 0.2333,
-    "rouge_l_any_format": 0.2888,
-    "unsupported_facts_per_note": 0.2,
-    "drug_recall": 0.8261,
-    "median_words": 253.5
+    "rouge_l": 0.0,
+    "rouge_l_content": 0.1609,
+    "unsupported_facts_per_note": 0.15,
+    "drug_recall": 0.7609,
+    "median_words": 76.5
+  },
+  "raw penalty=1.0 window=256": {
+    "strict_json": 0.4,
+    "five_fields_any_shape": 0.4,
+    "truncated": 12,
+    "rouge_l": 0.1382,
+    "rouge_l_content": 0.2303,
+    "unsupported_facts_per_note": 1.2,
+    "drug_recall": 0.587,
+    "median_words": 947.0
   },
   "raw penalty=1.05 window=256": {
     "strict_json": 0.85,
-    "cleaned_json": 0.85,
+    "five_fields_any_shape": 0.85,
     "truncated": 3,
     "rouge_l": 0.2661,
-    "rouge_l_any_format": 0.2936,
+    "rouge_l_content": 0.2936,
     "unsupported_facts_per_note": 1.25,
     "drug_recall": 0.8261,
     "median_words": 450.5
   },
   "raw penalty=1.1 window=256": {
     "strict_json": 0.95,
-    "cleaned_json": 0.95,
+    "five_fields_any_shape": 0.95,
     "truncated": 1,
     "rouge_l": 0.3123,
-    "rouge_l_any_format": 0.319,
+    "rouge_l_content": 0.319,
     "unsupported_facts_per_note": 1.35,
     "drug_recall": 0.8696,
     "median_words": 308.5
   },
   "raw penalty=1.15 window=256": {
     "strict_json": 1.0,
-    "cleaned_json": 1.0,
+    "five_fields_any_shape": 1.0,
     "truncated": 0,
     "rouge_l": 0.2671,
-    "rouge_l_any_format": 0.2671,
+    "rouge_l_content": 0.2671,
     "unsupported_facts_per_note": 1.35,
     "drug_recall": 0.8261,
     "median_words": 269.0
   },
-  "base penalty=1.05 window=256": {
-    "strict_json": 0.0,
-    "cleaned_json": 0.0,
-    "truncated": 0,
-    "rouge_l": 0.0,
-    "rouge_l_any_format": 0.1981,
-    "unsupported_facts_per_note": 0.15,
-    "drug_recall": 0.8261,
-    "median_words": 131.5
+  "grounded penalty=1.0 window=256": {
+    "strict_json": 0.4,
+    "five_fields_any_shape": 0.4,
+    "truncated": 12,
+    "rouge_l": 0.1498,
+    "rouge_l_content": 0.2388,
+    "unsupported_facts_per_note": 0.05,
+    "drug_recall": 0.6522,
+    "median_words": 934.5
   },
-  "base penalty=1.1 window=256": {
-    "strict_json": 0.0,
-    "cleaned_json": 0.0,
+  "grounded penalty=1.05 window=256": {
+    "strict_json": 0.85,
+    "five_fields_any_shape": 0.85,
+    "truncated": 3,
+    "rouge_l": 0.2858,
+    "rouge_l_content": 0.2954,
+    "unsupported_facts_per_note": 0.1,
+    "drug_recall": 0.7826,
+    "median_words": 381.5
+  },
+  "grounded penalty=1.1 window=256": {
+    "strict_json": 1.0,
+    "five_fields_any_shape": 1.0,
     "truncated": 0,
-    "rouge_l": 0.0,
-    "rouge_l_any_format": 0.1839,
+    "rouge_l": 0.295,
+    "rouge_l_content": 0.295,
     "unsupported_facts_per_note": 0.2,
-    "drug_recall": 0.8913,
-    "median_words": 136.0
+    "drug_recall": 0.8478,
+    "median_words": 325.5
   },
-  "base penalty=1.15 window=256": {
-    "strict_json": 0.0,
-    "cleaned_json": 0.0,
+  "grounded penalty=1.15 window=256": {
+    "strict_json": 0.8,
+    "five_fields_any_shape": 0.8,
     "truncated": 0,
-    "rouge_l": 0.0,
-    "rouge_l_any_format": 0.1621,
-    "unsupported_facts_per_note": 0.15,
-    "drug_recall": 0.8043,
-    "median_words": 125.0
+    "rouge_l": 0.2333,
+    "rouge_l_content": 0.2888,
+    "unsupported_facts_per_note": 0.2,
+    "drug_recall": 0.8261,
+    "median_words": 253.5
   }
 }
