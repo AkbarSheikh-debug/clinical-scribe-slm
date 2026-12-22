@@ -1,0 +1,45 @@
+# Single source of truth. Every script reads this file; nothing is hard-coded elsewhere.
+seed: 42
+
+paths:
+  data: data/processed
+  models: models
+  results: results
+
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct   # Apache 2.0 (the 3B variant is research-only)
+  max_seq_length: 4096               # checked against the token audit in results/dataset_audit.json
+  load_in_4bit: true
+
+dataset:
+  name: mkieffer/ACI-Bench
+  revision: 211dde0fcc7b4e7770b92c56f782452af09fd580   # pinned so results can be reproduced
+  subsets: [aci, virtassist, virtscribe]
+  train: [train]
+  valid: [valid]
+  test: [test1, test2, test3]        # never used for parser rules, prompts or model choice
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+training:
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  epochs: 5
+  learning_rate: 2.0e-4
+  scheduler: cosine
+  warmup_steps: 5
+  weight_decay: 0.01
+  optimizer: adamw_8bit
+
+inference:
+  max_new_tokens: 1024
+  batch_size: 8
+
+export:
+  quantization: Q4_K_M
+  ollama_model: clinical-scribe
+  num_ctx: 5120                      # must hold the longest prompt plus max_new_tokens
