@@ -92,7 +92,7 @@
         "p99": 3991,
         "max": 4409
       },
-      "over_max_seq_length": 1
+      "over_max_seq_length": 0
     },
     "valid": {
       "prompt": {
@@ -140,7 +140,7 @@
         "p99": 4249,
         "max": 4523
       },
-      "over_max_seq_length": 2
+      "over_max_seq_length": 0
     }
   }
 }
