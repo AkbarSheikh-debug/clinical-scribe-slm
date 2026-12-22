@@ -7,6 +7,7 @@
 """
 import _path  # noqa: F401
 import argparse
+import json
 import random
 import re
 import time
@@ -18,8 +19,9 @@ import torch
 from datasets import Dataset
 from trl import SFTConfig, SFTTrainer
 
+from scribe.mts import load_mts
 from scribe.prompts import render
-from scribe.schema import validate_strict
+from scribe.schema import FIELDS, MISSING, validate_strict
 from scribe.utils import ROOT, apply_overrides, load_config, read_jsonl, seed_everything, write_json
 
 parser = argparse.ArgumentParser()
@@ -55,12 +57,22 @@ trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
 target_key = {"raw": "note", "grounded": "grounded_note", "nolists": "nolists_note"}[args.targets]
 
 
+sections = cfg["mode"] == "sections"
+
+
 def load_split(name):
+    """One training text per note, or per note field when generating section by section."""
     rows = read_jsonl(f"{cfg['paths']['data']}/{name}.jsonl")
     if name == "train" and train_cfg.get("train_fraction", 1) < 1:  # learning-curve runs
         rows = random.Random(cfg["seed"]).sample(rows, round(len(rows) * train_cfg["train_fraction"]))
-    return Dataset.from_list([{"text": render(tokenizer, r["dialogue"], r[target_key], cfg.get("prompt", "v1"))}
-                              for r in rows])
+    items = [(r["dialogue"], r[target_key], field) for r in rows for field in (FIELDS if sections else [None])]
+    if name == "train" and train_cfg["mts"]:
+        extra = load_mts(cfg)
+        items = items * train_cfg["aci_repeat"] + [
+            (r["dialogue"], {**dict.fromkeys(FIELDS, MISSING), r["field"]: r["text"]},
+             r["field"] if sections else None) for r in extra]
+    return Dataset.from_list([{"text": render(tokenizer, d, note, cfg.get("prompt", "v1"), field)}
+                              for d, note, field in items])
 
 
 train_data, valid_data = load_split("train"), load_split("valid")
@@ -108,7 +120,8 @@ for dataset in (trainer.train_dataset, trainer.eval_dataset):
         learned = tokenizer.decode([t for t in row["labels"] if t != -100])
         learned = re.sub(r"^\s*<think>\s*</think>\s*", "", learned)  # empty block added by Qwen3
         assert learned.rstrip().endswith("<|im_end|>"), "target was truncated"
-        assert validate_strict(learned.rstrip().removesuffix("<|im_end|>")), "loss mask is wrong"
+        answer = learned.rstrip().removesuffix("<|im_end|>")
+        assert (len(json.loads(answer)) == 1 if sections else validate_strict(answer)), "loss mask is wrong"
 print("Loss mask verified. First target:\n", learned[:300])
 
 # 5. Train, measuring validation loss before the first step as the starting point.
@@ -134,7 +147,7 @@ model.save_pretrained(adapter_dir)
 tokenizer.save_pretrained(adapter_dir)
 
 report = {
-    "base_model": cfg["model"]["name"], "targets": args.targets,
+    "base_model": cfg["model"]["name"], "targets": args.targets, "mode": cfg["mode"],
     "train_rows": len(train_data), "valid_rows": len(valid_data),
     "lora": lora_cfg, "training": train_cfg,
     "effective_batch_size": train_cfg["batch_size"] * train_cfg["gradient_accumulation_steps"],
