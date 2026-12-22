@@ -1,0 +1,19 @@
+{
+  "variant": "rank32",
+  "seed": 42,
+  "targets": "grounded",
+  "overrides": [
+    "lora.r=32",
+    "lora.alpha=64"
+  ],
+  "strict_json": 0.95,
+  "rouge_l": 0.282,
+  "rouge_l_content": 0.2881,
+  "unsupported_facts_per_note": 0.25,
+  "notes_with_unheard_denials": 0.75,
+  "drug_recall": 0.7609,
+  "median_words": 296.5,
+  "best_epoch": 2,
+  "training_seconds": 119.7,
+  "peak_vram_reserved_gib": 14.04
+}

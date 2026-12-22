@@ -1,0 +1,18 @@
+{
+  "variant": "lr5e-4",
+  "seed": 42,
+  "targets": "grounded",
+  "overrides": [
+    "training.learning_rate=5.0e-4"
+  ],
+  "strict_json": 0.95,
+  "rouge_l": 0.2961,
+  "rouge_l_content": 0.3019,
+  "unsupported_facts_per_note": 0.1,
+  "notes_with_unheard_denials": 0.75,
+  "drug_recall": 0.7826,
+  "median_words": 320.0,
+  "best_epoch": 2,
+  "training_seconds": 93.0,
+  "peak_vram_reserved_gib": 13.46
+}

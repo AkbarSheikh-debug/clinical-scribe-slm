@@ -1,0 +1,18 @@
+{
+  "variant": "epochs10",
+  "seed": 42,
+  "targets": "grounded",
+  "overrides": [
+    "training.epochs=10"
+  ],
+  "strict_json": 1.0,
+  "rouge_l": 0.3172,
+  "rouge_l_content": 0.3172,
+  "unsupported_facts_per_note": 0.1,
+  "notes_with_unheard_denials": 0.55,
+  "drug_recall": 0.7609,
+  "median_words": 273.0,
+  "best_epoch": 3,
+  "training_seconds": 175.4,
+  "peak_vram_reserved_gib": 13.46
+}

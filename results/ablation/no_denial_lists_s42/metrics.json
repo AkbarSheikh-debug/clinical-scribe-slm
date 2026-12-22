@@ -1,0 +1,16 @@
+{
+  "variant": "no_denial_lists",
+  "seed": 42,
+  "targets": "nolists",
+  "overrides": [],
+  "strict_json": 1.0,
+  "rouge_l": 0.3006,
+  "rouge_l_content": 0.3006,
+  "unsupported_facts_per_note": 0.4,
+  "notes_with_unheard_denials": 0.25,
+  "drug_recall": 0.8696,
+  "median_words": 276.5,
+  "best_epoch": 3,
+  "training_seconds": 95.9,
+  "peak_vram_reserved_gib": 13.34
+}
