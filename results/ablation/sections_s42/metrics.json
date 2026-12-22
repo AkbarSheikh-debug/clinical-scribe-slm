@@ -1,0 +1,18 @@
+{
+  "variant": "sections",
+  "seed": 42,
+  "targets": "grounded",
+  "overrides": [
+    "mode=sections"
+  ],
+  "strict_json": 1.0,
+  "rouge_l": 0.3178,
+  "rouge_l_content": 0.3178,
+  "unsupported_facts_per_note": 0.3,
+  "notes_with_unheard_denials": 0.4,
+  "drug_recall": 0.7826,
+  "median_words": 179.5,
+  "best_epoch": 2,
+  "training_seconds": 439.2,
+  "peak_vram_reserved_gib": 11.83
+}
