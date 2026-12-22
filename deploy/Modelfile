@@ -1,0 +1,14 @@
+FROM ../models/clinical-scribe-Q4_K_M.gguf
+
+# Qwen2.5 ChatML, identical to the template used in training.
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+
+PARAMETER stop "<|im_end|>"
+PARAMETER temperature 0
+PARAMETER repeat_penalty 1.1
+PARAMETER num_ctx 5120
+# Same penalty window as scribe/generation.py.
+PARAMETER repeat_last_n 256
