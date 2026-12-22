@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from scribe.grounding import ground_note, spoken_numbers, unsupported_facts
+from scribe.grounding import ground_note, spoken_numbers, unheard_denials, unsupported_facts
 from scribe.parser import parse_note, sentences
 from scribe.prompts import SYSTEM_PROMPT, build_messages
 from scribe.schema import FIELDS, MISSING, parse_lenient, to_json, validate_strict
@@ -85,6 +85,12 @@ def test_grounding_flags_only_facts_that_were_not_said():
     text = "Alan Mitchell is a 69-year-old male with right knee pain. He takes cisplatin and 2 Advil and Lasix 40 mg."
     found = {(f["type"], f["value"]) for f in unsupported_facts(text, dialogue)}
     assert found == {("name", "Mitchell"), ("age", "69"), ("side", "right"), ("drug", "lasix"), ("number", "40")}
+
+
+def test_denials_are_flagged_only_when_the_symptom_never_came_up():
+    dialogue = "[doctor] any chest pain [patient] no"
+    assert unheard_denials("She denies chest pain.", dialogue) == []
+    assert unheard_denials("Denies fever and rash.", dialogue)[0]["value"] == "fever, rash"
 
 
 def test_grounded_target_keeps_the_sentence_but_not_the_invented_identity():

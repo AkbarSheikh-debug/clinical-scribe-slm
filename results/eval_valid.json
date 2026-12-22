@@ -1,4 +1,11 @@
 {
+  "reference": {
+    "unsupported_facts_per_note": 1.1,
+    "notes_with_unsupported_facts": 0.65,
+    "unheard_denials_per_note": 0.8,
+    "notes_with_unheard_denials": 0.7,
+    "median_words": 339.0
+  },
   "base": {
     "examples": 20,
     "strict_json": 0.0,
@@ -21,6 +28,8 @@
     ],
     "unsupported_facts_per_note": 0.2,
     "notes_with_unsupported_facts": 0.15,
+    "unheard_denials_per_note": 0.0,
+    "notes_with_unheard_denials": 0,
     "drug_recall": 0.8478,
     "median_words": 93.5,
     "rouge_l_by_field": {
@@ -96,6 +105,8 @@
     ],
     "unsupported_facts_per_note": 1.35,
     "notes_with_unsupported_facts": 0.7,
+    "unheard_denials_per_note": 1.95,
+    "notes_with_unheard_denials": 0.65,
     "drug_recall": 0.8696,
     "median_words": 308.5,
     "rouge_l_by_field": {
@@ -192,6 +203,8 @@
     ],
     "unsupported_facts_per_note": 0.2,
     "notes_with_unsupported_facts": 0.2,
+    "unheard_denials_per_note": 1.5,
+    "notes_with_unheard_denials": 0.55,
     "drug_recall": 0.8478,
     "median_words": 325.5,
     "rouge_l_by_field": {
