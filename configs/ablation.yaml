@@ -28,3 +28,6 @@ variants:
   sections:      {targets: grounded, set: [mode=sections]}
   sections_mts:  {targets: grounded, set: [mode=sections, training.mts=true]}
   full_mts:      {targets: grounded, set: [training.mts=true, training.aci_repeat=5]}
+  # Added after screening seed 42: combinations of the changes that helped on validation.
+  combined:      {targets: nolists, set: [prompt=strict_denials, training.epochs=10]}
+  sections_combined: {targets: nolists, set: [mode=sections, training.mts=true]}
