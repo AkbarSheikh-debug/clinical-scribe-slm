@@ -8,6 +8,7 @@ import argparse
 from collections import defaultdict
 
 from scribe.metrics import bootstrap_ci, score_row, summarise
+from scribe.schema import to_json
 from scribe.utils import ROOT, load_config, read_jsonl, write_json
 
 MAX_ROUGE_DROP = 0.03  # how much overlap we accept losing for fewer invented facts
@@ -19,6 +20,13 @@ args = parser.parse_args()
 cfg = load_config()
 rows = read_jsonl(f"{cfg['paths']['data']}/{args.split}.jsonl")
 report, scores = {}, {}
+
+# The reference notes also contain facts nobody said; they show what a "perfect" copy would score.
+reference = [score_row({"output": to_json(r["note"]), "truncated": False}, r) for r in rows]
+reference = summarise(reference)
+report["reference"] = {k: reference[k] for k in (
+    "unsupported_facts_per_note", "notes_with_unsupported_facts", "unheard_denials_per_note",
+    "notes_with_unheard_denials", "median_words")}
 for name in ("base", "base_no_penalty", "raw", "grounded", "gguf"):
     path = f"results/predictions/{args.split}_{name}.jsonl"
     if not (ROOT / path).exists():
@@ -55,7 +63,9 @@ if args.split == "valid" and {"raw", "grounded"} <= set(report):
 write_json(f"results/eval_{args.split}.json", report)
 write_json(f"results/eval_{args.split}_per_example.json", scores)
 columns = ["strict_json", "five_fields_any_shape", "rouge_l", "rouge_l_valid_only", "rouge_l_content",
-           "unsupported_facts_per_note", "notes_with_unsupported_facts", "drug_recall", "median_words", "truncated"]
+           "unsupported_facts_per_note", "notes_with_unsupported_facts",
+           "notes_with_unheard_denials", "drug_recall", "median_words", "truncated"]
 for column in columns:
     print(f"{column:32}", *(f"{name}={report[name][column]}" for name in scores), sep="  ")
+print("reference", report["reference"])
 print(report.get("selection", ""))

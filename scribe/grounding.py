@@ -158,6 +158,27 @@ def note_facts(note, dialogue):
             for fact in unsupported_facts(note[field], dialogue)]
 
 
+# Filler words that follow "denies" and say nothing about which symptom is meant.
+DENIAL_FILLER = set("""patient that this have been with from having other history current known while when
+experiencing symptoms changes change loss pain""".split())
+
+
+def unheard_denials(text, dialogue):
+    """Find "denies X" where X never comes up in the conversation.
+
+    Compares the first five letters of each word, so a synonym ("dyspnea" for "short of breath")
+    is flagged by mistake. Use it to compare models and to shortlist, not as an exact count.
+    """
+    spoken, found = dialogue.lower(), []
+    for sentence in sentences(text):
+        match = re.search(r"\bden(?:ies|ied)\b(.*)", sentence, re.IGNORECASE)
+        words = re.findall(r"[a-z]{4,}", match.group(1).lower()) if match else []
+        missing = [w for w in words if w not in DENIAL_FILLER and w[:5] not in spoken]
+        if missing:
+            found.append({"value": ", ".join(missing), "sentence": sentence})
+    return found
+
+
 def ground_note(note, dialogue):
     """Remove unsupported facts from a training target. Returns (note, removed facts).
 

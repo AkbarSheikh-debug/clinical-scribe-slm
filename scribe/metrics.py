@@ -12,7 +12,7 @@ from statistics import mean, median
 from rouge_score import rouge_scorer
 
 from scribe.drugs import find_drugs
-from scribe.grounding import unheard_drugs, unsupported_facts
+from scribe.grounding import unheard_denials, unheard_drugs, unsupported_facts
 from scribe.schema import FIELDS, MISSING, parse_lenient, validate_strict
 
 SCORER = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=True)
@@ -51,6 +51,7 @@ def score_row(pred, row):
         "rouge_l_content": rouge_l(note_text(reference), text),
         "unsupported_facts": len({(f["type"], f["value"]) for f in facts}),
         "unsupported_types": sorted({f["type"] for f in facts}),
+        "unheard_denials": len({d["sentence"] for d in unheard_denials(text, dialogue)}),
         "drugs_expected": len(expected_drugs),
         "drugs_found": len(expected_drugs & find_drugs(text)),
         "words": len(text.split()),
@@ -87,6 +88,8 @@ def summarise(scores):
         "rouge_l_content_ci95": [round(x, 4) for x in bootstrap_ci([r["rouge_l_content"] for r in scores])],
         "unsupported_facts_per_note": avg("unsupported_facts"),
         "notes_with_unsupported_facts": round(mean(r["unsupported_facts"] > 0 for r in scores), 4),
+        "unheard_denials_per_note": avg("unheard_denials"),
+        "notes_with_unheard_denials": round(mean(r["unheard_denials"] > 0 for r in scores), 4),
         "drug_recall": round(sum(r["drugs_found"] for r in scores) / max(1, sum(r["drugs_expected"] for r in scores)), 4),
         "median_words": median(r["words"] for r in scores),
         "rouge_l_by_field": {},
