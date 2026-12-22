@@ -1,0 +1,45 @@
+{
+  "sample_id": "virtassist::D2N092",
+  "endpoint": "POST /api/chat",
+  "ollama_version": "0.40.25",
+  "request": {
+    "model": "clinical-scribe",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a clinical documentation assistant. Convert the doctor-patient conversation into a structured clinical note.\n\nReturn exactly one JSON object with these five string keys and no others:\n- chief_complaint: the main reason for the visit\n- history: history of present illness and relevant past, social and family history\n- medications: medications the patient currently takes\n- assessment: the diagnoses or clinical impression\n- plan: treatments, new prescriptions, tests, referrals, advice and follow-up\n\nUse only facts stated in the conversation. Do not invent names, ages, dates, symptoms, medications, doses, findings or follow-up times. Keep negations and left/right exactly as stated. If a field is not covered in the conversation, use the string \"None mentioned\".\n\nReturn raw JSON only, without Markdown fences or extra text."
+      },
+      {
+        "role": "user",
+        "content": "Conversation:\n[doctor] hello , mrs . martinez . good to see you today .\n[patient] hey , dr . gomez .\n[doctor] hey , dragon , i'm here seeing mrs . martinez . she's a 43-year-old female . why are we seeing you today ?\n[patient] um , my arm hurts right here . kind of toward my wrist . this part of my arm .\n[doctor] so you have pain in your distal radius ?\n[patient] yes .\n[doctor] how did that happen ?\n[patient] um , i was playing tennis , and when i went to hit , um , i was given a , a backhand , and when i did , i m- totally missed the ball , hit the top of the net but the pole part . and , and it just jarred my arm .\n[doctor] okay . and did it swell up at all ? or-\n[patient] it did . it got a ... it had a little bit of swelling . not a lot .\n[doctor] okay . and , um , did , uh , do you have any numbness in your hand at all ? or any pain when you move your wrist ?\n[patient] a little bit when i move my wrist . um , no numbness in my hand .\n[doctor] okay . do you have any past medical history of anything ?\n[patient] um , yes . allergic , um , l- i have allergies . and so i take flonase .\n[doctor] okay . and any surgeries in the past ?\n[patient] yes . i actually had a trauma of , um , a stabbing of , um ... i actually fell doing lawn work-\n[doctor] okay .\n[patient] on my rake .\n[doctor] okay .\n[patient] yeah .\n[doctor] i was wondering where you were going to go with that .\n[patient] yeah .\n[doctor] okay . great . so , let's take a look at , uh , the x-ray of your arm . hey dragon , let's see the x-ray . okay , looking at your x-ray , i do n't see any fractures , uh , do n't really see any abnormalities at all . it looks essentially normal . great . let me examine you .\n[patient] okay .\n[doctor] does it hurt when i press on your arm here ?\n[patient] yes .\n[doctor] okay . how about when i bend your arm ?\n[patient] yes .\n[doctor] okay . that's pretty tender , ?\n[patient] mm-hmm .\n[doctor] how about when i go backwards like that ?\n[patient] not as much .\n[doctor] and how about when i flex like this ?\n[patient] a little .\n[doctor] but mostly when i do that type of motion ?\n[patient] yes .\n[doctor] okay , great . so , um , you have pain following hitting your arm on the net . on your exam , you definitely have some tenderness over your distal radius , um , on your arm . you have pain when i stress especially your thumb , and , and flex your thumb . so , i think what you have is basically just a strain and maybe a contusion to that muscle , from hitting it . um , you certainly do n't have a fracture . i think at this point , we're really going to treat it actually conservatively . we'll have you use ice , um , uh , for the , the pain and swelling . and some anti inflammatory . um , what we'll do is give you some motrin , 800 milligrams three times a day , with food . um , if it does n't get any better in the next week or so , let me know , and we'll take a look at you again .\n[patient] okay .\n[doctor] okay , great . hey dragon , go ahead and order the procedures , and the medications as discussed . why do n't you come with me . dragon you can finalize the note .\n[patient] thank you ."
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "num_ctx": 5120,
+      "num_predict": 1280,
+      "seed": 42,
+      "repeat_penalty": 1.1,
+      "repeat_last_n": 256
+    }
+  },
+  "response": "{\"chief_complaint\": \"Right arm pain.\", \"history\": \"Allergies: Flonase. Past surgical history: Trauma of stabbing while raking.\", \"medications\": \"Motrin, 800 mg qid w/food\", \"assessment\": \"Right distal radius contusion.\", \"plan\": \"I explained to the patient that she likely has a right distal radius contusion based on her exam findings today. I advised her that there was no evidence of a fracture. We will treat this conservatively with ice, anti-inflammatory medication, and Motrin 800 mg qid w/food. If her symptoms don't improve within the next week, I recommended we reevaluate her.\"}",
+  "note": {
+    "chief_complaint": "Right arm pain.",
+    "history": "Allergies: Flonase. Past surgical history: Trauma of stabbing while raking.",
+    "medications": "Motrin, 800 mg qid w/food",
+    "assessment": "Right distal radius contusion.",
+    "plan": "I explained to the patient that she likely has a right distal radius contusion based on her exam findings today. I advised her that there was no evidence of a fracture. We will treat this conservatively with ice, anti-inflammatory medication, and Motrin 800 mg qid w/food. If her symptoms don't improve within the next week, I recommended we reevaluate her."
+  },
+  "strict_json": true,
+  "stopped_cleanly": true,
+  "seconds": 0.44,
+  "prompt_tokens": 1000,
+  "output_tokens": 151,
+  "output_tokens_per_second": 397.1,
+  "loaded_size_mib": 1208,
+  "loaded_vram_mib": 1208,
+  "pytorch_4bit_output": "{\"chief_complaint\": \"Right arm pain.\", \"history\": \"The patient is a 43-year-old female who presents today for evaluation of right arm pain. The onset of her symptoms began while playing tennis. She states she was given a backhand, when she missed the ball and hit the top of the net but got stuck on the pole part. She notes that her arm did swell up slightly. She denies numbness in her hand. The patient reports that she has a history of allergies and takes Flonase. She also had a trauma from falling on her rake lawn work.\", \"medications\": \"Patient reports taking Flonase.\", \"assessment\": \"1. Right distal radius strain and contusion. I believe this is due to hitting her arm on the net during play.\", \"plan\": \"After reviewing the x-ray with the patient today, I have recommended conservative treatment options. We will treat her conservatively with ice, anti-inflammatory medication, and Motrin 800 mg 3 times daily with food. If her symptoms do not improve within the next week or so, we will reevaluate her.\"}",
+  "same_text_as_pytorch": false
+}
