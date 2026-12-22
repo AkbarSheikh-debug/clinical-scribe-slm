@@ -1,0 +1,91 @@
+{
+  "parser_sha256": {
+    "scribe/parser.py": "713e9b7a94ad3fae67eb646b290559b537aee21b418331af0219b748b233aedb",
+    "scribe/grounding.py": "402a001fce9c2f5013b9485e332c68f53c7b4bf7a07833903948a3c903bc7023",
+    "resources/drug_names.txt": "a15d214dfb6e80de359663dbdc2f3662806173f99ce5447f63f65397b191bd03"
+  },
+  "train": {
+    "rows": 66,
+    "excluded": [
+      "virtscribe::D2N029"
+    ],
+    "filled_fields": {
+      "chief_complaint": 66,
+      "history": 66,
+      "medications": 53,
+      "assessment": 66,
+      "plan": 66
+    },
+    "parser_flags": {
+      "history_uses_ros": 17,
+      "medications_from_text": 26,
+      "medications_missing": 13,
+      "chief_complaint_from_history": 4
+    },
+    "notes_with_unsupported_facts": 37,
+    "unsupported_facts_by_type": {
+      "name": 49,
+      "age": 22,
+      "side": 3,
+      "number": 5,
+      "date": 13
+    },
+    "words_before_grounding": 21576,
+    "words_after_grounding": 21433
+  },
+  "valid": {
+    "rows": 20,
+    "excluded": [],
+    "filled_fields": {
+      "chief_complaint": 20,
+      "history": 20,
+      "medications": 18,
+      "assessment": 20,
+      "plan": 20
+    },
+    "parser_flags": {
+      "medications_from_text": 9,
+      "history_uses_ros": 5,
+      "chief_complaint_from_history": 1,
+      "medications_missing": 2
+    },
+    "notes_with_unsupported_facts": 13,
+    "unsupported_facts_by_type": {
+      "name": 15,
+      "age": 7,
+      "date": 3,
+      "number": 2
+    },
+    "words_before_grounding": 6724,
+    "words_after_grounding": 6682
+  },
+  "test": {
+    "rows": 120,
+    "excluded": [],
+    "filled_fields": {
+      "chief_complaint": 120,
+      "history": 120,
+      "medications": 99,
+      "assessment": 118,
+      "plan": 120
+    },
+    "parser_flags": {
+      "medications_from_text": 53,
+      "history_uses_ros": 30,
+      "chief_complaint_from_history": 10,
+      "medications_missing": 21,
+      "assessment_empty": 2
+    },
+    "notes_with_unsupported_facts": 79,
+    "unsupported_facts_by_type": {
+      "name": 84,
+      "age": 45,
+      "date": 8,
+      "number": 22,
+      "side": 1,
+      "drug": 11
+    },
+    "words_before_grounding": 40624,
+    "words_after_grounding": 40133
+  }
+}

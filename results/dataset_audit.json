@@ -1,0 +1,146 @@
+{
+  "sizes": {
+    "train": 67,
+    "valid": 20,
+    "test": 120
+  },
+  "rows_per_subset_and_split": {
+    "train": {
+      "aci/train": 35,
+      "virtassist/train": 20,
+      "virtscribe/train": 12
+    },
+    "valid": {
+      "aci/valid": 11,
+      "virtassist/valid": 5,
+      "virtscribe/valid": 4
+    },
+    "test": {
+      "aci/test1": 22,
+      "aci/test2": 22,
+      "aci/test3": 22,
+      "virtassist/test1": 10,
+      "virtassist/test2": 10,
+      "virtassist/test3": 10,
+      "virtscribe/test1": 8,
+      "virtscribe/test2": 8,
+      "virtscribe/test3": 8
+    }
+  },
+  "overlap_between_splits": {
+    "train-valid ids": 0,
+    "train-valid dialogues": 0,
+    "train-test ids": 0,
+    "train-test dialogues": 0,
+    "valid-test ids": 0,
+    "valid-test dialogues": 0
+  },
+  "headings_train_valid": {
+    "CHIEF COMPLAINT": 76,
+    "RESULTS": 70,
+    "REVIEW OF SYSTEMS": 65,
+    "PHYSICAL EXAM": 58,
+    "HISTORY OF PRESENT ILLNESS": 58,
+    "PLAN": 44,
+    "INSTRUCTIONS": 43,
+    "ASSESSMENT AND PLAN": 42,
+    "ASSESSMENT": 39,
+    "SOCIAL HISTORY": 38,
+    "VITALS": 32,
+    "MEDICATIONS": 25,
+    "MEDICAL HISTORY": 24,
+    "PHYSICAL EXAMINATION": 19,
+    "FAMILY HISTORY": 15,
+    "PAST HISTORY": 13,
+    "CURRENT MEDICATIONS": 12,
+    "SURGICAL HISTORY": 7,
+    "ALLERGIES": 7,
+    "CC": 6,
+    "HPI": 6,
+    "EXAM": 6,
+    "IMPRESSION": 6,
+    "VITALS REVIEWED": 5,
+    "PAST MEDICAL HISTORY": 3,
+    "PAST SURGICAL HISTORY": 2,
+    "PROCEDURE": 1,
+    "BIRTH HISTORY": 1
+  },
+  "unmapped_uppercase_lines_train_valid": {
+    "MSK": 2,
+    "HIV": 1
+  },
+  "token_lengths": {
+    "train": {
+      "prompt": {
+        "min": 942,
+        "p50": 1705,
+        "p90": 2242,
+        "p99": 3159,
+        "max": 3748
+      },
+      "target": {
+        "min": 158,
+        "p50": 426,
+        "p90": 647,
+        "p99": 885,
+        "max": 919
+      },
+      "prompt_and_target": {
+        "min": 1100,
+        "p50": 2167,
+        "p90": 2809,
+        "p99": 3991,
+        "max": 4409
+      },
+      "over_max_seq_length": 1
+    },
+    "valid": {
+      "prompt": {
+        "min": 968,
+        "p50": 1658,
+        "p90": 2168,
+        "p99": 2336,
+        "max": 2354
+      },
+      "target": {
+        "min": 182,
+        "p50": 504,
+        "p90": 663,
+        "p99": 808,
+        "max": 834
+      },
+      "prompt_and_target": {
+        "min": 1276,
+        "p50": 2200,
+        "p90": 2762,
+        "p99": 2867,
+        "max": 2892
+      },
+      "over_max_seq_length": 0
+    },
+    "test": {
+      "prompt": {
+        "min": 1000,
+        "p50": 1642,
+        "p90": 2467,
+        "p99": 3286,
+        "max": 3375
+      },
+      "target": {
+        "min": 156,
+        "p50": 436,
+        "p90": 682,
+        "p99": 1048,
+        "max": 1148
+      },
+      "prompt_and_target": {
+        "min": 1171,
+        "p50": 2062,
+        "p90": 2980,
+        "p99": 4249,
+        "max": 4523
+      },
+      "over_max_seq_length": 2
+    }
+  }
+}
