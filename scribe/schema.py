@@ -35,10 +35,29 @@ def validate_strict(text):
         return None
 
 
-def validate_cleaned(text):
-    """Diagnostic only: remove one outer Markdown fence, then validate strictly."""
-    fenced = re.fullmatch(r"\s*```(?:json)?\s*(.*?)\s*```\s*", text, flags=re.DOTALL)
-    return validate_strict(fenced.group(1) if fenced else text)
+def _flatten(value):
+    """Text of any JSON value, ignoring nested key names."""
+    if isinstance(value, dict):
+        return " ".join(_flatten(v) for v in value.values())
+    if isinstance(value, list):
+        return " ".join(_flatten(v) for v in value)
+    return "" if value is None else str(value)
+
+
+def parse_lenient(text):
+    """Accept Markdown fences and nested values, as long as all five fields are present.
+
+    The base model usually gives the right fields in the wrong shape. This keeps the comparison
+    fair by scoring its content separately from its formatting.
+    """
+    match = re.search(r"\{.*\}", text, flags=re.DOTALL)
+    try:
+        data = json.loads(match.group(0)) if match else None
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(data, dict) or any(field not in data for field in FIELDS):
+        return None
+    return {field: _flatten(data[field]).strip() or MISSING for field in FIELDS}
 
 
 def to_json(note):

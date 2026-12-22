@@ -37,7 +37,9 @@ training:
 
 inference:
   max_new_tokens: 1280               # longest reference note is 1148 tokens
-  batch_size: 8
+  batch_size: 10
+  repeat_penalty: 1.1                # chosen on valid, see results/decoding_sweep.json
+  repeat_last_n: 256                 # the penalty covers recent output, not the whole prompt
 
 export:
   quantization: Q4_K_M

@@ -7,7 +7,7 @@ import pytest
 from scribe.grounding import ground_note, spoken_numbers, unsupported_facts
 from scribe.parser import parse_note, sentences
 from scribe.prompts import SYSTEM_PROMPT, build_messages
-from scribe.schema import FIELDS, MISSING, to_json, validate_cleaned, validate_strict
+from scribe.schema import FIELDS, MISSING, parse_lenient, to_json, validate_strict
 
 GOOD = {"chief_complaint": "Cough.", "history": "Two days.", "medications": MISSING,
         "assessment": "Cold.", "plan": "Rest."}
@@ -47,10 +47,12 @@ def test_strict_schema_accepts_only_the_exact_contract():
     assert validate_strict("not json") is None and validate_strict("[]") is None
 
 
-def test_fenced_json_fails_strict_but_passes_cleaned():
-    fenced = f"```json\n{to_json(GOOD)}\n```"
+def test_lenient_parse_accepts_fences_and_nested_values_but_needs_all_fields():
+    nested = {**GOOD, "plan": {"advice": ["Rest.", "Fluids."], "referrals": []}, "medications": []}
+    fenced = f"```json\n{json.dumps(nested, indent=2)}\n```"
     assert validate_strict(fenced) is None
-    assert validate_cleaned(fenced) == GOOD
+    assert parse_lenient(fenced) == {**GOOD, "plan": "Rest. Fluids.", "medications": MISSING}
+    assert parse_lenient(json.dumps({"plan": "Rest."})) is None and parse_lenient("none") is None
 
 
 def test_parser_maps_sections_and_splits_combined_plan():
