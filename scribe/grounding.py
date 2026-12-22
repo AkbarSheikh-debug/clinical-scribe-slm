@@ -1,0 +1,184 @@
+"""Checks whether facts in a note can be found in the conversation.
+
+These are transparent string rules, not a clinical fact checker. They cover facts that can be
+looked up reliably: patient names, ages, dates, numbers, drug names and body side. A flag means
+"no support found in the transcript"; a person must still read the dialogue to confirm it.
+"""
+import re
+from difflib import get_close_matches
+
+from scribe.drugs import find_drugs
+from scribe.parser import sentences
+from scribe.schema import FIELDS, MISSING
+
+UNITS = dict(zip("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                 "fourteen fifteen sixteen seventeen eighteen nineteen".split(), range(20)))
+UNITS.update({"oh": 0, "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5})
+TENS = dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10)))
+SCALES = {"hundred": 100, "hundreds": 100, "thousand": 1000, "thousands": 1000}
+OTHER = {"once": "1", "twice": "2", "couple": "2", "pair": "2", "both": "2", "half": "0.5", "dozen": "12"}
+# Broad classes are paraphrased freely ("Motrin" -> "NSAIDs"), so they are not treated as facts.
+DRUG_CLASSES = {"nsaid", "nsaids", "steroid", "steroids", "cortisone", "inhaler", "antibiotic",
+                "antibiotics", "anti-inflammatory", "anti-inflammatories", "immunosuppressant",
+                "immunosuppressants", "statin", "multivitamin", "multivitamins"}
+
+NUMBER = re.compile(r"\d+(?:,\d{3})+|\d+(?:\.\d+)?|\.\d+")
+AGE = re.compile(r"\b(\d{1,3})(?:[- ]years?[- ]old| y\.?o\.?)(?=\W|$)", re.IGNORECASE)
+DATE = re.compile(r"(?:\b(?:in|on|from|of) (?:early |late )?)?\b\d{1,2}/(?:\d{1,2}/)?((?:19|20)\d\d)\b")
+TITLE_NAME = re.compile(r"\b(?:Mr|Ms|Mrs|Miss)\.?\s+((?:[A-Z][a-z]+\s?){1,2})")
+INTRO_NAME = re.compile(r"\b([A-Z][a-z]+ [A-Z][a-z]+)(?=,? (?:is|was) an? )")
+
+
+def canonical(number):
+    """'2,000' -> '2000', '7.20' -> '7.2', '.5' -> '0.5'."""
+    return f"{float(number.replace(',', '')):.10f}".rstrip("0").rstrip(".")
+
+
+def _readings(words):
+    """Every plausible value of a run of number words ("one fifty" -> 51 and 150)."""
+    total, current, pieces = 0, 0, []
+    for word in words:
+        if word in SCALES:
+            current = max(current, 1) * SCALES[word]
+            if SCALES[word] == 1000:
+                total, current = total + current, 0
+            pieces = None
+            continue
+        value = UNITS.get(word, TENS.get(word))
+        current += value
+        if pieces is not None:
+            if pieces and pieces[-1] in TENS.values() and value < 10:
+                pieces[-1] += value
+            else:
+                pieces.append(value)
+    readings = {str(total + current)}
+    if pieces:
+        readings.add(str(int("".join(map(str, pieces)))))
+    return readings
+
+
+def _decimals(text):
+    """"two point five", "two . five", "point five", "zero . zero five", "7 point 2"."""
+    word = "|".join([*UNITS, *TENS])
+    pattern = rf"(?:\b((?:(?:{word}) )*(?:{word})|\d+) )?(?:point|\.) ((?:(?:{word}|\d+)\b ?)+)"
+    for left, right in re.findall(pattern, text):
+        lefts = {"0"} if not left else {left} if left.isdigit() else _readings(left.split())
+        digits = "".join(t if t.isdigit() else str(UNITS.get(t, TENS.get(t))) for t in right.split())
+        for whole in lefts:
+            for length in range(1, len(digits) + 1):
+                yield canonical(f"{whole}.{digits[:length]}")
+
+
+def spoken_numbers(dialogue):
+    """All numbers in a transcript, spoken or written, in canonical form.
+
+    Deliberately generous: a wrong extra reading only hides a flag, while a missing reading
+    would accuse the note of inventing a number that was said.
+    """
+    text = re.sub(r"\s+", " ", dialogue.lower().replace("-", " "))
+    found = {canonical(n) for n in NUMBER.findall(text)} | set(_decimals(text))
+    tokens = re.findall(r"[a-z]+|\d+(?:\.\d+)?", text)
+    found |= {OTHER[t] for t in tokens if t in OTHER}
+    if "baby aspirin" in text:
+        found.add("81")  # the standard low-dose tablet
+
+    runs, run = [], []
+    for token in [t for t in tokens if t != "and"] + [""]:
+        if token in UNITS or token in TENS or token in SCALES:
+            run.append(token)
+        elif run:
+            runs.append(run)
+            run = []
+    for run in runs:
+        for start in range(len(run)):
+            for end in range(start + 1, min(len(run), start + 7) + 1):
+                found |= _readings(run[start:end])
+
+    # "3 and a half", "year and a half", "a pack and a half"
+    for before in re.findall(r"(\w+) and a half", text):
+        value = before if before.isdigit() else UNITS.get(before, 1)
+        found.add(f"{value}.5")
+    # "5 hundred", and shared scales such as "three to four hundred"
+    for first, second, scale in re.findall(r"(?:(\w+) (?:to|or) )?(\w+) (hundreds?|thousands?)\b", text):
+        for token in (first, second):
+            value = int(token) if token.isdigit() else UNITS.get(token)
+            if value is not None:
+                found.add(str(value * SCALES[scale]))
+    return found
+
+
+def unheard_drugs(text, dialogue):
+    """Drugs in `text` that were not said, allowing for ASR spelling ("cisplacin")."""
+    heard = set(re.findall(r"[a-z\-]{4,}", dialogue.lower()))
+    missing = find_drugs(text) - DRUG_CLASSES - heard
+    return {drug for drug in missing if not get_close_matches(drug, heard, n=1, cutoff=0.75)}
+
+
+def patient_names(text):
+    names = [m.strip() for m in TITLE_NAME.findall(text)] + INTRO_NAME.findall(text)
+    return {part for name in names for part in name.split()}
+
+
+def unsupported_facts(text, dialogue):
+    """Return [{type, value, sentence}] for facts in `text` with no support in `dialogue`."""
+    spoken = dialogue.lower()
+    numbers = spoken_numbers(dialogue)
+    names = {name for name in patient_names(text) if name.lower() not in spoken}
+    facts = []
+    for sentence in sentences(text):
+        def add(kind, value):
+            facts.append({"type": kind, "value": value, "sentence": sentence})
+
+        for name in sorted(names):
+            if re.search(rf"\b{name}\b", sentence):
+                add("name", name)
+        for age in AGE.findall(sentence):
+            if canonical(age) not in numbers:
+                add("age", age)
+        for match in DATE.finditer(sentence):
+            if match.group(1) not in numbers:
+                add("date", match.group(0))
+        body = re.sub(r"^\s*\d+\.\s", "", sentence)              # ignore list numbering
+        body = re.sub(r"\d+:\d+|/10\b", "", DATE.sub("", AGE.sub("", body)))  # clock times, x/10
+        body = re.sub(r"\b[A-Za-z]+-?\d+[A-Za-z]*\b", "", body)    # ignore codes: B12, A1c, L4
+        for number in NUMBER.findall(body):
+            if canonical(number) not in numbers and canonical(number) != "1":
+                add("number", number)
+        for drug in sorted(unheard_drugs(sentence, dialogue)):
+            add("drug", drug)
+        for side in ("left", "right"):
+            if re.search(rf"\b{side}\b", sentence.lower()) and not re.search(rf"\b{side}\b", spoken):
+                add("side", side)
+    return facts
+
+
+def note_facts(note, dialogue):
+    """Run the check on every field of a 5-field note."""
+    return [{"field": field, **fact} for field in FIELDS if note[field] != MISSING
+            for fact in unsupported_facts(note[field], dialogue)]
+
+
+def ground_note(note, dialogue):
+    """Remove unsupported facts from a training target. Returns (note, removed facts).
+
+    Names become "The patient"; ages and dates are cut out, so the sentence survives. A sentence with
+    an unsupported number, drug or side is dropped, because editing it could change its meaning.
+    """
+    removed = note_facts(note, dialogue)
+    grounded = {}
+    for field in FIELDS:
+        text = note[field]
+        facts = [f for f in removed if f["field"] == field]
+        drop = {f["sentence"] for f in facts if f["type"] in ("number", "drug", "side")}
+        text = " ".join(s for s in sentences(text) if s not in drop) if drop else text
+        for age in {f["value"] for f in facts if f["type"] == "age"}:
+            text = re.sub(rf"\b{age}(?:[- ]years?[- ]old| y\.?o\.?)\s*", "", text)
+        for date in {f["value"] for f in facts if f["type"] == "date"}:
+            text = re.sub(r"\s*" + re.escape(date), "", text)
+        names = {f["value"] for f in facts if f["type"] == "name"}
+        if names:
+            either = "|".join(sorted(names))
+            text = re.sub(rf"\b(?:(?:Mr|Ms|Mrs|Miss)\.?\s+)?(?:[A-Z][a-z]+\s+)?(?:{either})\b", "the patient", text)
+            text = re.sub(r"(^|[.?!]\s+)the patient", r"\1The patient", text)
+        grounded[field] = text.strip() or MISSING
+    return grounded, removed
