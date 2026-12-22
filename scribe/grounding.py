@@ -179,6 +179,79 @@ def unheard_denials(text, dialogue):
     return found
 
 
+# Lay wording that shows a symptom came up although the note's medical word was never said.
+LAY_TERMS = {
+    r"dyspnea|orthopnea|respiratory": r"breath",
+    r"dysuria|urinary|urination|hematuria|retention": r"urin|\bpee|bladder",
+    r"emesis|vomit": r"vomit|throw(n|ing)? up|threw up",
+    r"syncope|consciousness": r"pass(ed|ing)? out|faint|black(ed)? out|conscious",
+    r"edema|swelling": r"swell|swollen",
+    r"nausea": r"nause|queasy|sick to",
+    r"diarrhea": r"diarrh|loose stool",
+    r"fatigue|malaise": r"tired|exhaust|energy|fatigue",
+    r"palpitation": r"racing|flutter|palpitat|skipping",
+    r"headache": r"headache|head hurt|migraine",
+    r"dizz|vertigo|lightheaded": r"dizz|light ?headed|vertigo|spinning",
+    r"numbness|paresthesia|tingling": r"numb|tingl|pins and needles",
+    r"weakness": r"\bweak",
+    r"abdom|gastrointestinal": r"abdom|belly|stomach|tummy",
+    r"hematochezia|melena|bowel|stool|defecation|constipation": r"stool|bowel|poop|constipat",
+    r"rhinorrhea|congestion": r"runny|stuffy|congest",
+    r"myalgia|arthralgia": r"\bache|joint|muscle",
+    r"apnea": r"snor|stop(ped)? breathing|apnea",
+    r"suicidal|homicidal": r"suicid|hurt (yourself|others)|harm",
+    r"vision|visual": r"vision|blurr",
+    r"elsewhere": r"\belse\b|\bother\b",
+}
+# Words that only qualify the next item ("upper or lower extremity weakness"): do not split there.
+MODIFIERS = {"upper", "lower", "left", "right", "bilateral", "any", "recent"}
+DENIAL_LIST = re.compile(r"^(?P<lead>(?:[A-Z][A-Za-z ]+: )?(?:(?:He|She|The patient|Patient) )?(?:[Aa]lso )?"
+                         r"[Dd]en(?:ies|ied))\s+(?P<items>[^;:]+?)\.?$")
+
+
+def came_up(item, dialogue):
+    """True if anything in a denied item was mentioned, in medical or lay words."""
+    item, spoken = item.lower(), dialogue.lower()
+    if any(re.search(term, item) and re.search(lay, spoken) for term, lay in LAY_TERMS.items()):
+        return True
+    words = [w for w in re.findall(r"[a-z]{4,}", item) if w not in DENIAL_FILLER]
+    # "waking" should match "wake" and "hearing" should match "hear".
+    return not words or any(re.sub(r"ing$", "", w)[:5] in spoken for w in words)
+
+
+def remove_unheard_denials(note, dialogue):
+    """Remove denied symptoms that never came up in the conversation. Returns (note, removed).
+
+    Only plain lists ("She denies fever, chills, or nausea.") are edited. Narrative sentences are
+    left alone, because cutting part of one could change what it says.
+    """
+    grounded, removed = {}, []
+    for field in FIELDS:
+        kept_sentences, changed = [], False
+        for sentence in sentences(note[field]):
+            match = DENIAL_LIST.match(sentence)
+            if not match or re.search(r"\b(but|however|although|though|except|endorses|admits|reports)\b",
+                                      match["items"]):
+                kept_sentences.append(sentence)
+                continue
+            items = [i for i in re.split(r",\s*(?:and |or )?|\s+(?:and|or)\s+", match["items"]) if i]
+            if any(i.lower() in MODIFIERS for i in items):
+                items = [match["items"]]
+            kept = [i for i in items if came_up(i, dialogue)]
+            if len(kept) == len(items):
+                kept_sentences.append(sentence)
+                continue
+            changed = True
+            removed += [{"field": field, "type": "denial", "value": i, "sentence": sentence}
+                        for i in items if i not in kept]
+            if kept:
+                listed = kept[0] if len(kept) == 1 else " or ".join(
+                    [", ".join(kept[:-1]), kept[-1]])
+                kept_sentences.append(f"{match['lead']} {listed}.")
+        grounded[field] = (" ".join(kept_sentences).strip() or MISSING) if changed else note[field]
+    return grounded, removed
+
+
 def ground_note(note, dialogue):
     """Remove unsupported facts from a training target. Returns (note, removed facts).
 
@@ -203,3 +276,14 @@ def ground_note(note, dialogue):
             text = re.sub(r"(^|[.?!]\s+)the patient", r"\1The patient", text)
         grounded[field] = text.strip() or MISSING
     return grounded, removed
+
+
+def guard(note, dialogue):
+    """Safety check for a generated note, run after the model and before a person reads it.
+
+    Unheard items are removed from plain "denies" lists. Numbers, drugs, names, ages, dates and body
+    sides with no support are only reported, because deleting them could change the meaning.
+    Returns (note, removed, warnings).
+    """
+    cleaned, removed = remove_unheard_denials(note, dialogue)
+    return cleaned, removed, note_facts(cleaned, dialogue)

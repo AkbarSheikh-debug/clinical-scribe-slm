@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from scribe.grounding import ground_note, spoken_numbers, unheard_denials, unsupported_facts
+from scribe.grounding import ground_note, guard, spoken_numbers, unheard_denials, unsupported_facts
 from scribe.parser import parse_note, sentences
 from scribe.prompts import SYSTEM_PROMPT, build_messages
 from scribe.schema import FIELDS, MISSING, parse_lenient, to_json, validate_strict
@@ -91,6 +91,16 @@ def test_denials_are_flagged_only_when_the_symptom_never_came_up():
     dialogue = "[doctor] any chest pain [patient] no"
     assert unheard_denials("She denies chest pain.", dialogue) == []
     assert unheard_denials("Denies fever and rash.", dialogue)[0]["value"] == "fever, rash"
+
+
+def test_guard_removes_unheard_denials_keeps_lay_wording_and_reports_doses():
+    note = dict.fromkeys(FIELDS, "Not mentioned.")
+    note["history"] = "She denies fever, chills, or dyspnea. Denies headache. He denies a fall but admits pain."
+    note["plan"] = "Start metformin 500 mg."
+    cleaned, removed, warnings = guard(note, "[doctor] any fever or trouble breathing [patient] no , just metformin")
+    assert cleaned["history"] == "She denies fever or dyspnea. He denies a fall but admits pain."
+    assert [r["value"] for r in removed] == ["chills", "headache"]
+    assert [(w["type"], w["value"]) for w in warnings] == [("number", "500")]
 
 
 def test_grounded_target_keeps_the_sentence_but_not_the_invented_identity():

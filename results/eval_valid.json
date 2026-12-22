@@ -279,8 +279,112 @@
       ]
     }
   },
+  "grounded_guard": {
+    "examples": 20,
+    "strict_json": 1.0,
+    "strict_json_ci95": [
+      1.0,
+      1.0
+    ],
+    "five_fields_any_shape": 1.0,
+    "truncated": 0,
+    "rouge_l": 0.2958,
+    "rouge_l_ci95": [
+      0.2705,
+      0.3214
+    ],
+    "rouge_l_valid_only": 0.2958,
+    "rouge_l_content": 0.2958,
+    "rouge_l_content_ci95": [
+      0.2705,
+      0.3214
+    ],
+    "unsupported_facts_per_note": 0.2,
+    "notes_with_unsupported_facts": 0.2,
+    "unheard_denials_per_note": 0.85,
+    "notes_with_unheard_denials": 0.55,
+    "drug_recall": 0.8478,
+    "median_words": 323.0,
+    "rouge_l_by_field": {
+      "chief_complaint": {
+        "rouge_l": 0.6689,
+        "references": 20
+      },
+      "history": {
+        "rouge_l": 0.2416,
+        "references": 20
+      },
+      "medications": {
+        "rouge_l": 0.3348,
+        "references": 18
+      },
+      "assessment": {
+        "rouge_l": 0.44,
+        "references": 20
+      },
+      "plan": {
+        "rouge_l": 0.3182,
+        "references": 20
+      }
+    },
+    "notes_changed_by_guard": 0.25,
+    "denied_items_removed": 35,
+    "by_split": {
+      "valid": {
+        "examples": 20,
+        "strict_json": 1.0,
+        "rouge_l": 0.2958,
+        "unsupported_facts_per_note": 0.2
+      }
+    },
+    "by_subset": {
+      "aci": {
+        "examples": 11,
+        "strict_json": 1.0,
+        "rouge_l": 0.2876,
+        "unsupported_facts_per_note": 0.0909
+      },
+      "virtassist": {
+        "examples": 5,
+        "strict_json": 1.0,
+        "rouge_l": 0.3125,
+        "unsupported_facts_per_note": 0.4
+      },
+      "virtscribe": {
+        "examples": 4,
+        "strict_json": 1.0,
+        "rouge_l": 0.2973,
+        "unsupported_facts_per_note": 0.25
+      }
+    },
+    "rouge_l_change_vs_base": {
+      "mean": 0.2958,
+      "ci95": [
+        0.2705,
+        0.3214
+      ]
+    },
+    "rouge_l_content_change_vs_base": {
+      "mean": 0.1088,
+      "ci95": [
+        0.0699,
+        0.1462
+      ]
+    },
+    "unsupported_facts_change_vs_base": {
+      "mean": 0.0,
+      "ci95": [
+        -0.35,
+        0.3
+      ]
+    }
+  },
   "selection": {
     "rule": "Use the grounded adapter if, on valid, it invents fewer facts, has at least the same strict JSON rate, and loses at most 0.03 ROUGE-L. Otherwise use raw.",
     "selected": "grounded"
+  },
+  "guard_decision": {
+    "rule": "Turn the safety check on if, on valid, fewer notes have an unheard denial, strict JSON does not drop and ROUGE-L drops by at most 0.03.",
+    "enabled": false
   }
 }
