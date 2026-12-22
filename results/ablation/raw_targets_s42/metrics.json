@@ -1,0 +1,16 @@
+{
+  "variant": "raw_targets",
+  "seed": 42,
+  "targets": "raw",
+  "overrides": [],
+  "strict_json": 0.95,
+  "rouge_l": 0.2972,
+  "rouge_l_content": 0.3028,
+  "unsupported_facts_per_note": 1.55,
+  "notes_with_unheard_denials": 0.6,
+  "drug_recall": 0.7826,
+  "median_words": 300.5,
+  "best_epoch": 3,
+  "training_seconds": 104.0,
+  "peak_vram_reserved_gib": 13.57
+}

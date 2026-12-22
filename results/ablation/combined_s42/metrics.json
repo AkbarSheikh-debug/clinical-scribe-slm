@@ -1,0 +1,19 @@
+{
+  "variant": "combined",
+  "seed": 42,
+  "targets": "nolists",
+  "overrides": [
+    "prompt=strict_denials",
+    "training.epochs=10"
+  ],
+  "strict_json": 0.95,
+  "rouge_l": 0.2731,
+  "rouge_l_content": 0.2763,
+  "unsupported_facts_per_note": 0.5,
+  "notes_with_unheard_denials": 0.2,
+  "drug_recall": 0.8261,
+  "median_words": 278.5,
+  "best_epoch": 3,
+  "training_seconds": 232.3,
+  "peak_vram_reserved_gib": 9.57
+}

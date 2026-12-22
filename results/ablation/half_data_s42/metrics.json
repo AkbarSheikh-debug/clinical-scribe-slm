@@ -1,0 +1,18 @@
+{
+  "variant": "half_data",
+  "seed": 42,
+  "targets": "grounded",
+  "overrides": [
+    "training.train_fraction=0.5"
+  ],
+  "strict_json": 1.0,
+  "rouge_l": 0.3049,
+  "rouge_l_content": 0.3049,
+  "unsupported_facts_per_note": 0.4,
+  "notes_with_unheard_denials": 0.65,
+  "drug_recall": 0.8696,
+  "median_words": 304.5,
+  "best_epoch": 5,
+  "training_seconds": 69.8,
+  "peak_vram_reserved_gib": 14.07
+}

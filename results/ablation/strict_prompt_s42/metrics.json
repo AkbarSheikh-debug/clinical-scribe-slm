@@ -1,0 +1,18 @@
+{
+  "variant": "strict_prompt",
+  "seed": 42,
+  "targets": "grounded",
+  "overrides": [
+    "prompt=strict_denials"
+  ],
+  "strict_json": 1.0,
+  "rouge_l": 0.3146,
+  "rouge_l_content": 0.3146,
+  "unsupported_facts_per_note": 0.25,
+  "notes_with_unheard_denials": 0.35,
+  "drug_recall": 0.8913,
+  "median_words": 287.5,
+  "best_epoch": 3,
+  "training_seconds": 100.2,
+  "peak_vram_reserved_gib": 13.46
+}
