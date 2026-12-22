@@ -260,6 +260,8 @@ Finally, I would measure latency, memory and heat on the target glasses or phone
 
 ## Time and tools
 
+**Time spent:** about 6 hours.
+
 **AI assistants:** Claude Code (code, runs, error shortlisting and drafting of this README), Gemini and ChatGPT (first project plan).
 **Documentation:** Unsloth, TRL, PEFT, llama.cpp, Ollama and Qwen2.5 docs; the ACI-Bench paper; RxNorm from the U.S. National Library of Medicine.
 
