@@ -235,7 +235,19 @@ ollama serve &        # skip if Ollama is already running
 
 `SKIP_SERVING=1 ./run_all.sh` stops before the Ollama steps. If Ollama runs on Windows and the rest in WSL, as on my machine, run
 the last commands of `run_all.sh` from Windows. Precision falls back to fp16 on GPUs without bf16, such as the free Colab or Kaggle T4; I have not tested that path.
-Small differences between runs are normal on a GPU.
+
+### Does it reproduce?
+
+I ran everything a second time from a fresh clone in a new environment, on the same machine. Base model notes came out identical.
+Fine-tuned notes did not: GPU training is not bit-for-bit repeatable, so only 3 of 120 notes matched word for word. The same adapter and best epoch were chosen.
+
+| Test split, published → second run | Final model | Final as GGUF |
+|---|---|---|
+| Valid JSON, five string fields | 98.3% → 96.7% | 98.3% → 99.2% |
+| ROUGE-L, content | 0.304 → 0.300 | 0.296 → 0.299 |
+| Unsupported facts per note | 0.29 → 0.26 | 0.25 → 0.23 |
+| Notes with an unheard denial | 62.5% → 63.3% | 54.2% → 51.7% |
+| Reference drugs found | 78.6% → 77.6% | 81.5% → 82.4% |
 
 | Step | Script |
 |---|---|

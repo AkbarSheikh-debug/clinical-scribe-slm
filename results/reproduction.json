@@ -1,0 +1,82 @@
+{
+  "description": "A second full run from a fresh clone and new environment on the same machine, including training, export and Ollama serving. Test split, 120 encounters.",
+  "identical_notes": {
+    "base": "120/120",
+    "base_no_penalty": "120/120",
+    "raw": "2/120",
+    "grounded": "3/120"
+  },
+  "selected_adapter": "grounded",
+  "best_epoch": {
+    "raw": 3,
+    "grounded": 3
+  },
+  "test": {
+    "base": {
+      "strict_json": {
+        "published": 0.0,
+        "rerun": 0.0
+      },
+      "rouge_l_content": {
+        "published": 0.1824,
+        "rerun": 0.1824
+      },
+      "unsupported_facts_per_note": {
+        "published": 0.1417,
+        "rerun": 0.1417
+      },
+      "notes_with_unheard_denials": {
+        "published": 0,
+        "rerun": 0
+      },
+      "drug_recall": {
+        "published": 0.7764,
+        "rerun": 0.7764
+      }
+    },
+    "grounded": {
+      "strict_json": {
+        "published": 0.9833,
+        "rerun": 0.9667
+      },
+      "rouge_l_content": {
+        "published": 0.3039,
+        "rerun": 0.3005
+      },
+      "unsupported_facts_per_note": {
+        "published": 0.2917,
+        "rerun": 0.2583
+      },
+      "notes_with_unheard_denials": {
+        "published": 0.625,
+        "rerun": 0.6333
+      },
+      "drug_recall": {
+        "published": 0.7859,
+        "rerun": 0.7764
+      }
+    },
+    "gguf": {
+      "strict_json": {
+        "published": 0.9833,
+        "rerun": 0.9917
+      },
+      "rouge_l_content": {
+        "published": 0.296,
+        "rerun": 0.2993
+      },
+      "unsupported_facts_per_note": {
+        "published": 0.25,
+        "rerun": 0.2333
+      },
+      "notes_with_unheard_denials": {
+        "published": 0.5417,
+        "rerun": 0.5167
+      },
+      "drug_recall": {
+        "published": 0.8147,
+        "rerun": 0.8243
+      }
+    }
+  }
+}
