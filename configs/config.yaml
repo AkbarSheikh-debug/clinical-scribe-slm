@@ -18,6 +18,12 @@ dataset:
   train: [train]
   valid: [valid]
   test: [test1, test2, test3]        # never used for parser rules, prompts or model choice
+  mts:                               # optional extra training data, off unless training.mts is true
+    url: https://raw.githubusercontent.com/abachaa/MTS-Dialog/{revision}/Main-Dataset/MTS-Dialog-TrainingSet.csv
+    revision: 3ff0801933608d6f570468c13125125fb5cabdea
+    sha256: 65a28681dd59fc159681ea026e44610f2af7bc64a0e7f892d763eb03d9f503dc
+
+mode: full                           # full: one call writes the note; sections: one call per field
 
 lora:
   r: 8
@@ -34,6 +40,8 @@ training:
   warmup_steps: 5
   weight_decay: 0.01
   optimizer: adamw_8bit
+  mts: false                         # add MTS-Dialog sections to the training data
+  aci_repeat: 1                      # how often the ACI-Bench rows are repeated when mixed with MTS-Dialog
 
 inference:
   max_new_tokens: 1280               # longest reference note is 1148 tokens

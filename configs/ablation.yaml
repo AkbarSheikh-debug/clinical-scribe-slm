@@ -22,3 +22,9 @@ variants:
   epochs10:      {targets: grounded, set: [training.epochs=10]}
   half_data:     {targets: grounded, set: [training.train_fraction=0.5]}
   qwen3_4b:      {targets: grounded, set: [model.name=unsloth/Qwen3-4B-unsloth-bnb-4bit, inference.batch_size=4]}
+  # Added after reading published work, before any of these three had been run:
+  # ACI-Bench authors found section-by-section generation better than whole-note generation, and
+  # MTS-Dialog (named in the assignment) pairs short conversations with single sections.
+  sections:      {targets: grounded, set: [mode=sections]}
+  sections_mts:  {targets: grounded, set: [mode=sections, training.mts=true]}
+  full_mts:      {targets: grounded, set: [training.mts=true, training.aci_repeat=5]}
