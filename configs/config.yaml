@@ -8,7 +8,7 @@ paths:
 
 model:
   name: Qwen/Qwen2.5-1.5B-Instruct   # Apache 2.0 (the 3B variant is research-only)
-  max_seq_length: 4096               # checked against the token audit in results/dataset_audit.json
+  max_seq_length: 4608               # longest training example is 4409 tokens (results/dataset_audit.json)
   load_in_4bit: true
 
 dataset:
@@ -36,7 +36,7 @@ training:
   optimizer: adamw_8bit
 
 inference:
-  max_new_tokens: 1024
+  max_new_tokens: 1280               # longest reference note is 1148 tokens
   batch_size: 8
 
 export:
