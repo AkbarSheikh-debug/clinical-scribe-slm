@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+!.env.example
+# environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+# generated data and weights
+data/
+models/
+outputs/
+unsloth_compiled_cache/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+# local
+.claude/
+.vscode/
+.idea/
+*.log
