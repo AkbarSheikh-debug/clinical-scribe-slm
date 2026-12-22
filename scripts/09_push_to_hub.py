@@ -38,8 +38,9 @@ Turns a doctor-patient conversation into a JSON note with `chief_complaint`, `hi
 `medications`, `assessment` and `plan`.
 Code, evaluation and error analysis: https://github.com/AkbarSheikh-debug/clinical-scribe-slm
 
-**Not for clinical use.** The model invents facts and leaves facts out. It was trained on
-{training['train_rows']} synthetic or role-played encounters.
+**Not for clinical use.** It was trained on {training['train_rows']} synthetic or role-played encounters. It invents
+facts, including drug doses, and {tuned['notes_with_unheard_denials']:.0%} of its test notes contain a "denies ..." statement about
+something that does not appear in the conversation.
 
 ## Results on {tuned['examples']} held-out ACI-Bench encounters
 
@@ -56,7 +57,11 @@ QLoRA with Unsloth: rank {training['lora']['r']}, alpha {training['lora']['alpha
 {training['training']['learning_rate']}, {training['training']['epochs']} epochs (best: {training['best_epoch']}),
 effective batch size {training['effective_batch_size']}, {training['training_seconds'] / 60:.1f} minutes on
 {training['gpu']}, peak VRAM {training['peak_vram_reserved_gib']} GiB.
-Use the exact system prompt from `scribe/prompts.py` in the repository.
+
+## Use
+
+Use the system prompt from `scribe/prompts.py` in the repository, greedy decoding, and a repetition penalty of
+{cfg['inference']['repeat_penalty']} over the last {cfg['inference']['repeat_last_n']} tokens. Without the penalty the model often repeats itself.
 
 ## Data and licence
 

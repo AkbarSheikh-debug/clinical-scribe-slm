@@ -4,6 +4,8 @@ A 1.5B-parameter language model, fine-tuned to turn a doctor–patient conversat
 JSON note, then compressed to 940 MiB so it can run on a local device without sending
 audio or text to a server.
 
+**LoRA adapter:** [Akbar2706/qwen2.5-1.5b-clinical-scribe-lora](https://huggingface.co/Akbar2706/qwen2.5-1.5b-clinical-scribe-lora)
+
 > Research project on public, synthetic and role-played data. It invents facts. Not for clinical use.
 
 ## Results
