@@ -10,15 +10,17 @@ from scribe.generation import generate, load_model  # imports unsloth first
 
 import torch
 
-from scribe.utils import load_config, read_jsonl, seed_everything, write_json, write_jsonl
+from scribe.utils import apply_overrides, load_config, read_jsonl, seed_everything, write_json, write_jsonl
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--model", choices=["base", "raw", "grounded"], required=True)
+parser.add_argument("--model", required=True, help="base, raw, grounded or the name of an ablation run")
+parser.add_argument("--run", help="ablation run: write under results/ablation/<run>/")
+parser.add_argument("--set", action="append", help="override a config value, as in 03_train.py")
 parser.add_argument("--split", choices=["valid", "test"], required=True)
 parser.add_argument("--no-penalty", action="store_true", help="plain greedy decoding, saved separately")
 args = parser.parse_args()
 
-cfg = load_config()
+cfg = apply_overrides(load_config(), args.set)
 seed_everything(cfg["seed"])
 model, tokenizer = load_model(cfg, args.model)
 rows = read_jsonl(f"{cfg['paths']['data']}/{args.split}.jsonl")
@@ -26,6 +28,9 @@ torch.cuda.reset_peak_memory_stats()
 results, seconds = generate(model, tokenizer, rows, cfg, penalty=1.0 if args.no_penalty else None)
 
 name = f"{args.split}_{args.model}" + ("_no_penalty" if args.no_penalty else "")
+if args.run:
+    write_jsonl(f"results/ablation/{args.run}/{args.split}.jsonl", results)
+    raise SystemExit
 write_jsonl(f"results/predictions/{name}.jsonl", results)
 generated = sum(r["output_tokens"] for r in results)
 write_json(f"results/predictions/{name}_speed.json", {

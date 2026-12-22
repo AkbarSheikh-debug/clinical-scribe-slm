@@ -278,6 +278,16 @@ def ground_note(note, dialogue):
     return grounded, removed
 
 
+def drop_denial_lists(note):
+    """Remove every plain "denies ..." list, heard or not (an ablation variant of the targets)."""
+    cleaned = {}
+    for field in FIELDS:
+        parts = sentences(note[field])
+        kept = [s for s in parts if not DENIAL_LIST.match(s)]
+        cleaned[field] = note[field] if len(kept) == len(parts) else " ".join(kept).strip() or MISSING
+    return cleaned
+
+
 def guard(note, dialogue):
     """Safety check for a generated note, run after the model and before a person reads it.
 

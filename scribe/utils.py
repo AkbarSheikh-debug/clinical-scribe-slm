@@ -13,6 +13,18 @@ def load_config(path="configs/config.yaml"):
     return yaml.safe_load((ROOT / path).read_text(encoding="utf-8"))
 
 
+def apply_overrides(cfg, overrides):
+    """Apply "section.key=value" strings to the config, for one-off experiment runs."""
+    for item in overrides or []:
+        path, value = item.split("=", 1)
+        *parents, key = path.split(".")
+        node = cfg
+        for parent in parents:
+            node = node[parent]
+        node[key] = yaml.safe_load(value)
+    return cfg
+
+
 def seed_everything(seed):
     import numpy as np
     import torch

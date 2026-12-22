@@ -4,7 +4,7 @@ import re
 
 from datasets import load_dataset
 
-from scribe.grounding import ground_note
+from scribe.grounding import drop_denial_lists, ground_note
 from scribe.parser import parse_note
 
 
@@ -34,4 +34,4 @@ def add_targets(row):
     """Add the parsed note, its transcript-supported version, and what was removed."""
     note, flags = parse_note(row["reference_note"])
     grounded, removed = ground_note(note, row["dialogue"])
-    return {**row, "note": note, "grounded_note": grounded, "flags": flags, "removed_facts": removed}
+    return {**row, "note": note, "grounded_note": grounded, "nolists_note": drop_denial_lists(grounded), "flags": flags, "removed_facts": removed}

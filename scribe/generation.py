@@ -51,7 +51,7 @@ def generate(model, tokenizer, rows, cfg, penalty=None, window=None):
     start = time.time()
     for first in range(0, len(order), options["batch_size"]):
         batch = order[first:first + options["batch_size"]]
-        inputs = tokenizer([render(tokenizer, rows[i]["dialogue"]) for i in batch],
+        inputs = tokenizer([render(tokenizer, rows[i]["dialogue"], prompt=cfg.get("prompt", "v1")) for i in batch],
                            return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
         with torch.inference_mode():
             outputs = model.generate(

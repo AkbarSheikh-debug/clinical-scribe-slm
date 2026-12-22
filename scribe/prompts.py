@@ -15,10 +15,18 @@ Use only facts stated in the conversation. Do not invent names, ages, dates, sym
 Return raw JSON only, without Markdown fences or extra text."""
 
 
-def build_messages(dialogue, note=None):
+# Variants compared in the ablation study; "v1" is the published prompt.
+SYSTEM_PROMPTS = {
+    "v1": SYSTEM_PROMPT,
+    "strict_denials": SYSTEM_PROMPT + "\nWrite that the patient denies something only if the conversation asks "
+                                      "about it and the patient says no. Never add a standard review of systems.",
+}
+
+
+def build_messages(dialogue, note=None, prompt="v1"):
     """Chat messages for one encounter; include the note only for training."""
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": SYSTEM_PROMPTS[prompt]},
         {"role": "user", "content": f"Conversation:\n{dialogue.strip()}"},
     ]
     if note is not None:
@@ -26,7 +34,8 @@ def build_messages(dialogue, note=None):
     return messages
 
 
-def render(tokenizer, dialogue, note=None):
+def render(tokenizer, dialogue, note=None, prompt="v1"):
     """Apply the model's chat template; without a note the text ends at the assistant turn."""
     return tokenizer.apply_chat_template(
-        build_messages(dialogue, note), tokenize=False, add_generation_prompt=note is None)
+        build_messages(dialogue, note, prompt), tokenize=False, add_generation_prompt=note is None,
+        enable_thinking=False)  # only read by templates that have a reasoning mode, such as Qwen3
