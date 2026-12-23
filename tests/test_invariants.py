@@ -8,6 +8,7 @@ from scribe.grounding import ground_note, guard, spoken_numbers, unheard_denials
 from scribe.parser import parse_note, sentences
 from scribe.prompts import SYSTEM_PROMPT, build_messages
 from scribe.schema import FIELDS, MISSING, parse_lenient, to_json, validate_strict
+from scribe.sections import merge_sections
 
 GOOD = {"chief_complaint": "Cough.", "history": "Two days.", "medications": MISSING,
         "assessment": "Cold.", "plan": "Rest."}
@@ -114,3 +115,11 @@ def test_training_and_inference_share_the_same_prompt():
     train, infer = build_messages("hello", GOOD), build_messages("hello")
     assert train[:2] == infer and infer[0]["content"] == SYSTEM_PROMPT
     assert json.loads(train[2]["content"]) == GOOD
+
+
+def test_five_section_answers_merge_into_one_note_and_a_bad_one_stays_invalid():
+    parts = [{"output": json.dumps({f: GOOD[f]}), "output_tokens": 3, "truncated": False} for f in FIELDS]
+    merged = merge_sections(parts)
+    assert validate_strict(merged["output"]) == GOOD and merged["output_tokens"] == 15
+    broken = merge_sections(parts[:4] + [{"output": "{\"plan\": ", "output_tokens": 2, "truncated": True}])
+    assert validate_strict(broken["output"]) is None and broken["truncated"]
