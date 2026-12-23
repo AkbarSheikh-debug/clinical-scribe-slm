@@ -1,0 +1,16 @@
+{
+  "variant": "baseline",
+  "seed": 44,
+  "targets": "grounded",
+  "overrides": [],
+  "strict_json": 1.0,
+  "rouge_l": 0.3022,
+  "rouge_l_content": 0.3022,
+  "unsupported_facts_per_note": 0.3,
+  "notes_with_unheard_denials": 0.55,
+  "drug_recall": 0.913,
+  "median_words": 290.0,
+  "best_epoch": 3,
+  "training_seconds": 505.0,
+  "peak_vram_reserved_gib": 17.63
+}

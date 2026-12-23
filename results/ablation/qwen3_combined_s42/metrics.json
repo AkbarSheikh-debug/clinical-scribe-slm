@@ -1,0 +1,21 @@
+{
+  "variant": "qwen3_combined",
+  "seed": 42,
+  "targets": "nolists",
+  "overrides": [
+    "model.name=unsloth/Qwen3-4B-unsloth-bnb-4bit",
+    "mode=sections",
+    "training.mts=true",
+    "inference.batch_size=4"
+  ],
+  "strict_json": 1.0,
+  "rouge_l": 0.3558,
+  "rouge_l_content": 0.3558,
+  "unsupported_facts_per_note": 0.15,
+  "notes_with_unheard_denials": 0.1,
+  "drug_recall": 0.9348,
+  "median_words": 304.5,
+  "best_epoch": 2,
+  "training_seconds": 2082.9,
+  "peak_vram_reserved_gib": 17.82
+}

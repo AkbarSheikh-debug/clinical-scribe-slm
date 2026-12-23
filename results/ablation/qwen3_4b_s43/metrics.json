@@ -1,0 +1,19 @@
+{
+  "variant": "qwen3_4b",
+  "seed": 43,
+  "targets": "grounded",
+  "overrides": [
+    "model.name=unsloth/Qwen3-4B-unsloth-bnb-4bit",
+    "inference.batch_size=4"
+  ],
+  "strict_json": 1.0,
+  "rouge_l": 0.3339,
+  "rouge_l_content": 0.3339,
+  "unsupported_facts_per_note": 0.35,
+  "notes_with_unheard_denials": 0.6,
+  "drug_recall": 0.9348,
+  "median_words": 376.0,
+  "best_epoch": 3,
+  "training_seconds": 251.2,
+  "peak_vram_reserved_gib": 16.8
+}

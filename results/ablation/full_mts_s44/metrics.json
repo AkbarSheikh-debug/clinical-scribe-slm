@@ -1,0 +1,19 @@
+{
+  "variant": "full_mts",
+  "seed": 44,
+  "targets": "grounded",
+  "overrides": [
+    "training.mts=true",
+    "training.aci_repeat=5"
+  ],
+  "strict_json": 0.95,
+  "rouge_l": 0.3052,
+  "rouge_l_content": 0.3282,
+  "unsupported_facts_per_note": 0.1,
+  "notes_with_unheard_denials": 0.3,
+  "drug_recall": 0.7826,
+  "median_words": 298.5,
+  "best_epoch": 1,
+  "training_seconds": 1793.6,
+  "peak_vram_reserved_gib": 14.85
+}
