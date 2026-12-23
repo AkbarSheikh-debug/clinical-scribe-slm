@@ -38,7 +38,8 @@ reference = summarise(reference)
 report["reference"] = {k: reference[k] for k in (
     "unsupported_facts_per_note", "notes_with_unsupported_facts", "unheard_denials_per_note",
     "notes_with_unheard_denials", "median_words")}
-for name in ("base", "base_no_penalty", "raw", "grounded", "grounded_guard", "gguf", "gguf_guard"):
+final = cfg["final"]
+for name in ("base_full_note", "base", final, f"{final}_guard", "gguf", "gguf_guard"):
     source = name.removesuffix("_guard")
     path = f"results/predictions/{args.split}_{source}.jsonl"
     if not (ROOT / path).exists():
@@ -70,18 +71,12 @@ for name in sorted(set(scores) - {"base"}):
         report[name][f"{metric}_change_vs_base"] = {
             "mean": round(sum(change) / len(change), 4), "ci95": [round(low, 4), round(high, 4)]}
 
-if args.split == "valid" and {"raw", "grounded"} <= set(report):
-    raw, grounded = report["raw"], report["grounded"]
-    keep = (grounded["unsupported_facts_per_note"] < raw["unsupported_facts_per_note"]
-            and grounded["rouge_l"] >= raw["rouge_l"] - MAX_ROUGE_DROP
-            and grounded["strict_json"] >= raw["strict_json"])
-    report["selection"] = {
-        "rule": "Use the grounded adapter if, on valid, it invents fewer facts, has at least the same "
-                f"strict JSON rate, and loses at most {MAX_ROUGE_DROP} ROUGE-L. Otherwise use raw.",
-        "selected": "grounded" if keep else "raw"}
+if args.split == "valid":
+    report["selection"] = {"selected": final, "rule": "Chosen by the ablation study on the validation "
+                           "encounters, with the rule written in configs/ablation.yaml."}
 
-if args.split == "valid" and {"grounded", "grounded_guard"} <= set(report):
-    old, new = report["grounded"], report["grounded_guard"]
+if args.split == "valid" and {final, f"{final}_guard"} <= set(report):
+    old, new = report[final], report[f"{final}_guard"]
     report["guard_decision"] = {
         "rule": "Turn the safety check on if, on valid, fewer notes have an unheard denial, strict JSON does "
                 f"not drop and ROUGE-L drops by at most {MAX_ROUGE_DROP}.",

@@ -1,0 +1,18 @@
+{
+  "variant": "dpo",
+  "seed": 42,
+  "targets": "preference pairs",
+  "overrides": [
+    "from qwen3_combined_s42"
+  ],
+  "strict_json": 1.0,
+  "rouge_l": 0.3628,
+  "rouge_l_content": 0.3628,
+  "unsupported_facts_per_note": 0.2,
+  "notes_with_unheard_denials": 0.1,
+  "drug_recall": 0.8478,
+  "median_words": 285.0,
+  "best_epoch": 1,
+  "training_seconds": 72.5,
+  "peak_vram_reserved_gib": 10.38
+}

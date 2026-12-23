@@ -23,7 +23,7 @@ from scribe.generation import RecentRepetitionPenalty
 from scribe.grounding import ground_note, remove_unheard_denials
 from scribe.prompts import render
 from scribe.schema import FIELDS, MISSING, to_json, validate_strict
-from scribe.utils import ROOT, apply_overrides, load_config, read_jsonl, seed_everything, write_json
+from scribe.utils import ROOT, apply_overrides, load_config, read_jsonl, seed_everything, write_json, write_jsonl
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--from-run", required=True, help="adapter to start from: models/adapter_<name>")
@@ -73,7 +73,11 @@ tokenizer.padding_side = "left"
 rows = read_jsonl(f"{cfg['paths']['data']}/train.jsonl")
 jobs = [(row, field) for row in rows for field in (FIELDS if sections else [None])]
 processors = LogitsProcessorList([RecentRepetitionPenalty(inference["repeat_penalty"], inference["repeat_last_n"])])
+saved = ROOT / f"results/ablation/{args.run}/pairs.jsonl"
 pairs, sampled = {}, 0
+if saved.exists():  # sampling is the slow part; reuse it after an interrupted run
+    pairs = {(p["prompt"], p["rejected"]): p for p in read_jsonl(f"results/ablation/{args.run}/pairs.jsonl")}
+    sampled, jobs = len(jobs) * options["samples"], []
 for first in range(0, len(jobs), inference["batch_size"]):
     batch = jobs[first:first + inference["batch_size"]]
     inputs = tokenizer([render(tokenizer, r["dialogue"], prompt=prompt_name, field=f) for r, f in batch],
@@ -98,9 +102,9 @@ for first in range(0, len(jobs), inference["batch_size"]):
     print(f"sampled {sampled}, preference pairs {len(pairs)}", flush=True)
 assert len(pairs) >= 10, "too few pairs to train on"
 
-# 2. Continue training the adapter; a frozen copy of it is the reference.
-model.load_adapter(str(source), adapter_name="ref", is_trainable=False)
-model.set_adapter("default")
+write_jsonl(f"results/ablation/{args.run}/pairs.jsonl", list(pairs.values()))
+
+# 2. Continue training the adapter. DPOTrainer keeps a frozen copy of it, named "ref", as the reference.
 FastLanguageModel.for_training(model)
 for name, parameter in model.named_parameters():
     parameter.requires_grad = "lora_" in name and ".default." in name
