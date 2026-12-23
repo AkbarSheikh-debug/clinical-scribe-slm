@@ -1,9 +1,13 @@
 FROM ../models/clinical-scribe-Q4_K_M.gguf
 
-# Qwen2.5 ChatML, identical to the template used in training.
+# Qwen3 ChatML with the empty reasoning block, identical to the template used in training.
 TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
 {{ .Content }}<|im_end|>
 {{ end }}<|im_start|>assistant
+<think>
+
+</think>
+
 """
 
 PARAMETER stop "<|im_end|>"

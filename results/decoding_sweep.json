@@ -1,0 +1,42 @@
+{
+  "nolists penalty=1.0 window=256": {
+    "strict_json": 0.6,
+    "five_fields_any_shape": 0.6,
+    "truncated": 8,
+    "rouge_l": 0.2288,
+    "rouge_l_content": 0.2901,
+    "unsupported_facts_per_note": 0.15,
+    "drug_recall": 0.9348,
+    "median_words": 477.5
+  },
+  "nolists penalty=1.05 window=256": {
+    "strict_json": 0.95,
+    "five_fields_any_shape": 0.95,
+    "truncated": 1,
+    "rouge_l": 0.3605,
+    "rouge_l_content": 0.3688,
+    "unsupported_facts_per_note": 0.4,
+    "drug_recall": 0.9348,
+    "median_words": 324.0
+  },
+  "nolists penalty=1.1 window=256": {
+    "strict_json": 1.0,
+    "five_fields_any_shape": 1.0,
+    "truncated": 0,
+    "rouge_l": 0.3558,
+    "rouge_l_content": 0.3558,
+    "unsupported_facts_per_note": 0.15,
+    "drug_recall": 0.9348,
+    "median_words": 304.5
+  },
+  "nolists penalty=1.15 window=256": {
+    "strict_json": 1.0,
+    "five_fields_any_shape": 1.0,
+    "truncated": 0,
+    "rouge_l": 0.3192,
+    "rouge_l_content": 0.3192,
+    "unsupported_facts_per_note": 0.35,
+    "drug_recall": 0.913,
+    "median_words": 256.5
+  }
+}

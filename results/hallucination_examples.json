@@ -1,0 +1,45 @@
+{
+  "model": "final adapter (PyTorch, 4-bit), test split",
+  "examples": [
+    {
+      "sample_id": "aci::D2N186",
+      "field": "plan",
+      "category": "Invented opioid dose",
+      "said": "[patient] how about some demerol / [doctor] hmmm sure i'll prescribe demerol",
+      "generated": "I also prescribed Demerol 12 mg qid.",
+      "note": "No dose or frequency was spoken. A made-up opioid prescription is the most dangerous error found. A dose that is not in the transcript should be blocked by code, not just flagged."
+    },
+    {
+      "sample_id": "virtscribe::D2N105",
+      "field": "medications",
+      "category": "Wrong drug",
+      "said": "[doctor] we're not going to change your amlodipine or lisinopril",
+      "generated": "Patient reports taking amiodarone 10 mg daily, lisinopril 20 mg daily, ...",
+      "note": "Amlodipine (blood pressure) became amiodarone (heart rhythm), with doses nobody said. The two names look alike and the drugs are very different. Drug names need to be checked against the transcript."
+    },
+    {
+      "sample_id": "virtassist::D2N175",
+      "field": "medications",
+      "category": "Invented history",
+      "said": "[doctor] we actually increased your dose last time ... so right now you're on 1,000 milligrams a day",
+      "generated": "... 1000 mg daily, which was increased from her previous dose of 500 mg daily.",
+      "note": "The increase was said, the old dose was not. The model filled the gap with a plausible number."
+    },
+    {
+      "sample_id": "aci::D2N160",
+      "field": "assessment",
+      "category": "Measurement never spoken",
+      "said": "[doctor] your blood pressure's a little bit high it was a one fifty over seven over ninety",
+      "generated": "his blood pressure today was 150/79 mmHg",
+      "note": "The doctor stumbled, and the model turned the stumble into a new reading. The same note writes it as 150/70/90 elsewhere, so the two sections disagree, which is a cost of writing each section separately."
+    },
+    {
+      "sample_id": "aci::D2N114",
+      "field": "history",
+      "category": "Invented body side",
+      "said": "[patient] some blurred like on the / [doctor] on the side of my vision",
+      "generated": "intermittent blurred vision in the left side of her visual field",
+      "note": "No side was named. Left or right would change what a neurologist looks for, and the sentence reads as if it were observed."
+    }
+  ]
+}

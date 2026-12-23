@@ -1,0 +1,537 @@
+{
+  "model": "nolists",
+  "notes_flagged": 39,
+  "candidates": [
+    {
+      "sample_id": "aci::D2N192",
+      "flags": [
+        {
+          "field": "history",
+          "type": "number",
+          "value": "120",
+          "sentence": "Her blood pressure has been well-controlled, typically ranging from 120-130/70-75 mmHg."
+        },
+        {
+          "field": "history",
+          "type": "number",
+          "value": "130",
+          "sentence": "Her blood pressure has been well-controlled, typically ranging from 120-130/70-75 mmHg."
+        },
+        {
+          "field": "history",
+          "type": "number",
+          "value": "70",
+          "sentence": "Her blood pressure has been well-controlled, typically ranging from 120-130/70-75 mmHg."
+        },
+        {
+          "field": "history",
+          "type": "number",
+          "value": "75",
+          "sentence": "Her blood pressure has been well-controlled, typically ranging from 120-130/70-75 mmHg."
+        },
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "habits",
+          "sentence": "She denies any change in bowel habits or blood in her stool."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N186",
+      "flags": [
+        {
+          "field": "plan",
+          "type": "number",
+          "value": "7.5",
+          "sentence": "I prescribed Meloxicam 7.5 mg once daily instead of the ibuprofen 800 mg daily."
+        },
+        {
+          "field": "plan",
+          "type": "number",
+          "value": "12",
+          "sentence": "I also prescribed Demerol 12 mg qid."
+        },
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "admit",
+          "sentence": "He denies any physical activities make it worse but does admit to bending over."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtassist::D2N130",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "numbness",
+          "sentence": "She denies any numbness or tingling in her hands."
+        },
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "herself",
+          "sentence": "She denies any feelings of wanting to hurt herself or somebody else."
+        },
+        {
+          "field": "assessment",
+          "type": "denial",
+          "value": "suicidal, ideation",
+          "sentence": "She still feels down and stressed but denies suicidal ideation."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtscribe::D2N142",
+      "flags": [
+        {
+          "field": "history",
+          "type": "date",
+          "value": "on 04/16/2022",
+          "sentence": "At last visit on 04/16/2022, her blood pressure was 130/90 mmHg."
+        },
+        {
+          "field": "plan",
+          "type": "date",
+          "value": "on 05/17/2022",
+          "sentence": "She will receive her first dose on 05/17/2022."
+        },
+        {
+          "field": "plan",
+          "type": "date",
+          "value": "on 06/14/2022",
+          "sentence": "She can schedule a followup appointment on 06/14/2022 to check how she is doing."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N106",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "except, heavily",
+          "sentence": "He denies nausea or vomiting except when he drinks heavily."
+        },
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "recent",
+          "sentence": "He denies any recent travel."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N126",
+      "flags": [
+        {
+          "field": "plan",
+          "type": "number",
+          "value": "3",
+          "sentence": "We will discuss treatment options when she returns in 2-3 days."
+        },
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "numbness",
+          "sentence": "She denies numbness or tingling in her toes."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N160",
+      "flags": [
+        {
+          "field": "history",
+          "type": "number",
+          "value": "70",
+          "sentence": "He notes his blood pressure today was 150/70/90 which is pretty high."
+        },
+        {
+          "field": "assessment",
+          "type": "number",
+          "value": "79",
+          "sentence": "Regarding his hypertension, his blood pressure today was 150/79 mmHg, which is elevated."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N205",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "production",
+          "sentence": "She also notes that she has been having a dry cough but denies any phlegm production or fever."
+        },
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "eating",
+          "sentence": "She denies food getting stuck when eating."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtassist::D2N175",
+      "flags": [
+        {
+          "field": "medications",
+          "type": "number",
+          "value": "500",
+          "sentence": "Patient reports taking metformin 1000 mg daily, which was increased from her previous dose of 500 mg daily."
+        },
+        {
+          "field": "plan",
+          "type": "number",
+          "value": "2",
+          "sentence": "Recheck in 2 weeks."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtscribe::D2N105",
+      "flags": [
+        {
+          "field": "medications",
+          "type": "number",
+          "value": "10",
+          "sentence": "Patient reports taking amiodarone 10 mg daily, lisinopril 20 mg daily, simvastatin 20 mg daily, levothyroxine tablet daily."
+        },
+        {
+          "field": "medications",
+          "type": "drug",
+          "value": "amiodarone",
+          "sentence": "Patient reports taking amiodarone 10 mg daily, lisinopril 20 mg daily, simvastatin 20 mg daily, levothyroxine tablet daily."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtscribe::D2N180",
+      "flags": [
+        {
+          "field": "history",
+          "type": "number",
+          "value": "12",
+          "sentence": "This started after her motor vehicle accident on 12/01/20 when she broke her hands."
+        },
+        {
+          "field": "history",
+          "type": "number",
+          "value": "20",
+          "sentence": "This started after her motor vehicle accident on 12/01/20 when she broke her hands."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N107",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "episodes",
+          "sentence": "The patient denies any prior episodes of low back pain."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N113",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "prior",
+          "sentence": "She denies any prior history of hepatitis C."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N114",
+      "flags": [
+        {
+          "field": "history",
+          "type": "side",
+          "value": "left",
+          "sentence": "Additionally, she experiences tinnitus and intermittent blurred vision in the left side of her visual field."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N115",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "around",
+          "sentence": "He denies any swelling or bruising around his neck."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N119",
+      "flags": [
+        {
+          "field": "medications",
+          "type": "number",
+          "value": "3",
+          "sentence": "She wakes up at night 2-3 times and needs to use her inhaler as well."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N120",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "incontinence, fecal, incontinence",
+          "sentence": "He denies any weakness, bowel/bladder incontinence, or fecal incontinence."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N122",
+      "flags": [
+        {
+          "field": "plan",
+          "type": "number",
+          "value": "30",
+          "sentence": "This procedure will take approximately 1 hour and 30 minutes."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N123",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "episodes",
+          "sentence": "He denies any choking episodes."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N147",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "onset",
+          "sentence": "He also denies any fever or chills since the onset of his symptoms."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N153",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "related",
+          "sentence": "The patient denies any numbness or tingling in his foot related to his current injury."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N157",
+      "flags": [
+        {
+          "field": "plan",
+          "type": "number",
+          "value": "81",
+          "sentence": "Refill aspirin 81 mg once daily."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N158",
+      "flags": [
+        {
+          "field": "history",
+          "type": "number",
+          "value": "80",
+          "sentence": "Her blood sugars have been between 80-200."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N159",
+      "flags": [
+        {
+          "field": "history",
+          "type": "side",
+          "value": "left",
+          "sentence": "The pain is primarily in the right hand, although she does note some numbness in the left middle finger."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N165",
+      "flags": [
+        {
+          "field": "medications",
+          "type": "drug",
+          "value": "advil",
+          "sentence": "The patient reports she has tried applying ice, wrapping her knees, and taking ibuprofens/Advil."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N167",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "popping, locking, joint",
+          "sentence": "She denied any popping or locking of the joint."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N189",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "procedure",
+          "sentence": "Regarding her symptoms, the patient denies having had any chest pain since the procedure."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N191",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "sleeping",
+          "sentence": "He denies sleeping on it wrong or doing anything unusual yesterday."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N196",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "passing",
+          "sentence": "He denies passing out or having chest pain or trouble breathing along with his elevated blood pressure."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N204",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "previous",
+          "sentence": "He denies any previous injuries to his knee."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtassist::D2N096",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "previous, injuries",
+          "sentence": "The patient denies any previous injuries or surgeries related to her left arm."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtassist::D2N132",
+      "flags": [
+        {
+          "field": "assessment",
+          "type": "denial",
+          "value": "weakness, extremities",
+          "sentence": "She denies any numbness or weakness in her lower extremities."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtassist::D2N136",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "such",
+          "sentence": "She denies any other joint pains such as elbows or shoulders."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtassist::D2N174",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "such",
+          "sentence": "The patient denies any other joints bothering him such as his elbows, wrists, shoulders."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtscribe::D2N100",
+      "flags": [
+        {
+          "field": "history",
+          "type": "age",
+          "value": "14",
+          "sentence": "The patient is a 14-year-old girl who presents today with her mother for evaluation of mild-to-moderate acne."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtscribe::D2N104",
+      "flags": [
+        {
+          "field": "history",
+          "type": "age",
+          "value": "57",
+          "sentence": "Ms. Judy Gomez is a 57-year-old female who presents today for ongoing management of her psoriatic arthritis."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtscribe::D2N144",
+      "flags": [
+        {
+          "field": "assessment",
+          "type": "number",
+          "value": "10",
+          "sentence": "The patient reports that the pain level is about a 3 out of 10 on a normal day it is around 6. He also states that his leg has been swollen like this since he was last here about two weeks ago."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtscribe::D2N145",
+      "flags": [
+        {
+          "field": "medications",
+          "type": "number",
+          "value": "100",
+          "sentence": "Doxycycline 100 mg tablet, twice daily."
+        }
+      ]
+    },
+    {
+      "sample_id": "virtscribe::D2N178",
+      "flags": [
+        {
+          "field": "history",
+          "type": "number",
+          "value": "70",
+          "sentence": "Her blood pressure was 116/70 a couple of weeks ago."
+        }
+      ]
+    }
+  ]
+}

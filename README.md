@@ -1,178 +1,198 @@
 # clinical-scribe-slm
 
-A 1.5B-parameter language model, fine-tuned to turn a doctor–patient conversation into a structured
-JSON note, then compressed to 940 MiB so it can run on a local device without sending
+A 4B-parameter language model, fine-tuned to turn a doctor–patient conversation into a structured
+JSON note, then compressed to 2,382 MiB so it can run on a local device without sending
 audio or text to a server.
 
-**LoRA adapter:** [Akbar2706/qwen2.5-1.5b-clinical-scribe-lora](https://huggingface.co/Akbar2706/qwen2.5-1.5b-clinical-scribe-lora)
+**LoRA adapter:** [Akbar2706/qwen3-4b-clinical-scribe-lora](https://huggingface.co/Akbar2706/qwen3-4b-clinical-scribe-lora)
 
-> Research project on public, synthetic and role-played data. It invents facts. Not for clinical use.
+> Research project on public, synthetic and role-played data. It invents facts, including drug doses. Not for clinical use.
 
 ## Results
 
-| 120 test encounters | Base | Fine-tuned, raw notes | **Fine-tuned, grounded (final)** | Final as Q4_K_M GGUF |
+| 120 test encounters | Base Qwen3-4B | **Fine-tuned (final)** | Final as Q4_K_M GGUF | First version (Qwen2.5-1.5B) |
 |---|---|---|---|---|
-| **Valid JSON, exactly five string fields** | 0.0% | 97.5% | 98.3% | 98.3% |
-| All five fields, any JSON shape | 94.2% | 97.5% | 98.3% | 98.3% |
-| **ROUGE-L F1**, invalid output scores 0 | 0.000 | 0.306 | 0.300 | 0.291 |
-| **ROUGE-L F1**, content only (95% CI) | 0.182 (0.173–0.192) | 0.310 (0.295–0.324) | 0.304 (0.290–0.317) | 0.296 (0.285–0.308) |
-| Unsupported facts per note ↓ | 0.14 | 1.24 | 0.29 | 0.25 |
-| Notes with an unheard denial ↓ | 0.0% | 60.8% | 62.5% | 54.2% |
-| Drugs from the reference that were found | 77.6% | 80.5% | 78.6% | 81.5% |
-| Median words per note | 99 | 314 | 298 | 228 |
-| Hit the token limit | 0 | 3 | 1 | 0 |
+| **Valid JSON, exactly five string fields** | 100.0% | 100.0% | 99.2% | 98.3% |
+| **ROUGE-L F1** | 0.266 | 0.354 | 0.334 | 0.300 |
+| Unsupported facts per note ↓ | 0.26 | 0.25 | 0.14 | 0.29 |
+| Notes flagged for an unheard denial ↓ | 20.8% | 18.3% | 20.8% | 62.5% |
+| Drugs from the reference that were found | 90.7% | 87.9% | 88.8% | 78.6% |
+| Median words per note | 272 | 320 | 342 | 298 |
+| Hit the token limit | 0 | 0 | 1 | 1 |
 
-Median latency for the GGUF model is 0.9 s per note at 394 tokens/s on a desktop
-RTX 5080. That is not a smart-glasses benchmark.
+The base column is the same model without fine-tuning, given the same five requests per note. Served as GGUF, a note
+takes 2.65 s (median) at 208 tokens/s on a desktop RTX 5080. That is not a smart-glasses benchmark.
 
 What the numbers say:
 
-- **Format is solved.** The base model names the right five fields 94.2% of the time, but it
-  wrapped every answer in Markdown and nested objects or lists in 114 of 120. Both rows are shown because "0% to 98.3%" alone would exaggerate the gain.
-- **Content overlap improves by 0.121 ROUGE-L** (95% CI 0.105 to 0.137). Part of this is learned length and
-  style: base notes are a third as long.
-- **Cleaning the training notes cut unsupported names, ages, dates, numbers and drugs by 76%** (1.24 to 0.29 per note), for 0.006 ROUGE-L.
-- **Fine-tuning made one thing worse.** 62.5% of notes contain a "denies ..." statement about something that
-  does not appear in the conversation. The base model has none. See [Error analysis](#error-analysis).
+- **Content improves clearly.** ROUGE-L rises by 0.088 over the base model (95% CI 0.077 to 0.099).
+- **Format was not the hard part for this base model.** Qwen3-4B already returns valid JSON every time with this prompt.
+  (The first version's base model, Qwen2.5-1.5B, scored 0%.) Asked for the whole note in one call, the base model scores 0.262.
+- **Fine-tuning did not make it safer.** Unsupported facts per note are level with the base model (0.25 against 0.26).
+  Asked for a whole note at once, the untrained model writes a much shorter one with fewer of them (0.11, 3% flagged).
+- **Quantization costs some overlap** (0.354 → 0.334) and one note in 120 was not valid JSON.
 
-## The main idea: do not train on facts nobody said
+## How the final setup was chosen
 
-ACI-Bench notes were written with access to the patient chart, so they contain details that are never
-spoken. A simple checker ([scribe/grounding.py](scribe/grounding.py)) found unsupported names, ages, dates,
-numbers, drugs or body sides in 37 of 66 training notes. Training on them teaches the model to invent.
+The first version of this project (Qwen2.5-1.5B, one call per note) invented a lot, so I ran an ablation study on the
+**20 validation encounters only**. The [selection rule](configs/ablation.yaml) was written before the runs: screen with one seed,
+repeat the leaders with two more, and replace the baseline only for a gain of 0.01 ROUGE-L or a 20-point drop in unheard
+denials, without losing JSON validity; a model larger than 1.5B must gain 0.02.
 
-I trained two adapters with identical settings, one on the notes as written (*raw*) and one with those
-details removed (*grounded*). The choice was made on the 20 validation encounters with a rule written in
-advance ([scripts/05_score.py](scripts/05_score.py)), before either model saw the test split.
+| Setup | Runs | Valid JSON | ROUGE-L | Unsupported facts | Flagged for denials | Drugs found |
+|---|---|---|---|---|---|---|
+| Preference training (DPO) on top of the above | 1 | 100% | 0.363 | 0.20 | 10% | 85% |
+| **Qwen3-4B + per section + MTS-Dialog + no denial lists** | 3 | 100% | 0.350 | 0.20 | 12% | 93% |
+| Base model Qwen3-4B | 3 | 100% | 0.341 | 0.20 | 55% | 95% |
+| One call per note + MTS-Dialog | 3 | 97% | 0.324 | 0.15 | 57% | 88% |
+| One call per section | 1 | 100% | 0.318 | 0.30 | 40% | 78% |
+| One call per section + MTS-Dialog | 1 | 100% | 0.317 | 0.15 | 60% | 91% |
+| 10 epochs | 1 | 100% | 0.317 | 0.10 | 55% | 76% |
+| Stricter prompt about denials | 1 | 100% | 0.315 | 0.25 | 35% | 89% |
+| LoRA rank 16 | 1 | 100% | 0.310 | 0.05 | 70% | 87% |
+| Per section + MTS-Dialog + no denial lists | 3 | 100% | 0.309 | 0.15 | 17% | 82% |
+| LoRA rank 4 | 1 | 100% | 0.308 | 0.20 | 65% | 89% |
+| Learning rate 1e-4 | 1 | 95% | 0.305 | 0.50 | 45% | 85% |
+| Half the training notes | 1 | 100% | 0.305 | 0.40 | 65% | 87% |
+| Training notes without “denies …” lists | 1 | 100% | 0.301 | 0.40 | 25% | 87% |
+| Baseline: Qwen2.5-1.5B, one call per note | 3 | 98% | 0.300 | 0.33 | 52% | 87% |
+| Notes as written (unsupported facts kept) | 1 | 95% | 0.297 | 1.55 | 60% | 78% |
+| Learning rate 5e-4 | 1 | 95% | 0.296 | 0.10 | 75% | 78% |
+| LoRA rank 32 | 1 | 95% | 0.282 | 0.25 | 75% | 76% |
+| Rank 16 + no denial lists + stricter prompt | 1 | 95% | 0.273 | 0.50 | 20% | 83% |
 
-ROUGE-L alone would have picked the raw model. The test references themselves contain
-1.07 unsupported facts per note, so the metric rewards guessing them.
+Single runs on 20 notes move by about 0.01 ROUGE-L from seed to seed, so small differences in this table mean nothing.
+Three changes carried the result: a larger base model, writing one section per call (which lets
+[MTS-Dialog](https://github.com/abachaa/MTS-Dialog)'s single-section examples be used properly), and removing the standard
+“denies …” lists from the training notes. Preference training raised ROUGE-L by less than the noise and found fewer drugs, so it was not used.
+The stricter-prompt run and the combined "rank 16" run show that stacking individually good changes does not always help.
+
+The first version had already been scored on the test split. The final setup was chosen on validation alone, but this is
+the second time the test split has been used, which is worth knowing when reading the last two columns of the results.
 
 ## Data
 
-[ACI-Bench](https://www.nature.com/articles/s41597-023-02487-3) (Yim et al., 2023, CC BY 4.0), from
-[`mkieffer/ACI-Bench`](https://huggingface.co/datasets/mkieffer/ACI-Bench) at a pinned revision. The encounters are
-synthetic or role-played; no real patient data is used.
+| Source | Used for |
+|---|---|
+| [ACI-Bench](https://www.nature.com/articles/s41597-023-02487-3) train, 66 of 67 encounters (CC BY 4.0, pinned revision) | Training, one example per section |
+| [MTS-Dialog](https://aclanthology.org/2023.eacl-main.168/) training set, 1,148 usable rows (CC BY 4.0, pinned commit) | Training, one section each |
+| ACI-Bench valid, 20 | Every choice: best epoch, setup, decoding, quantization |
+| ACI-Bench test1 + test2 + test3, 120 | Final evaluation |
 
-| Split | Encounters | Used for |
-|---|---|---|
-| train | 67 (66 used) | Fine-tuning |
-| valid | 20 | Best epoch, repetition penalty, choice of adapter |
-| test1 + test2 + test3 | 120 | Final evaluation only |
+All conversations are synthetic, role-played or written from de-identified sample notes. No real patient data is used.
+There is no overlap in IDs or dialogue text between the ACI-Bench splits, and no 12-word overlap between MTS-Dialog and ACI-Bench valid or test.
 
-There is no overlap in IDs or dialogue text between splits. One training note is left out because its
-assessment and plan could not be separated reliably. MTS-Dialog was not used because it pairs short snippets with a single note section, not a full note.
+**Five-field targets.** ACI-Bench notes are free text, so [scribe/parser.py](scribe/parser.py) maps their sections to the five fields with fixed
+rules. It copies text and never writes new content. `medications` means what the patient takes now; new prescriptions go to `plan`.
+These targets are rule-derived, not checked by a clinician.
 
-**Five-field targets.** The reference notes are free text, so [scribe/parser.py](scribe/parser.py) maps their sections to
-the five fields with fixed rules, written from train and valid only. It copies text and never writes new content.
-
-- `medications` means what the patient takes now. Only some notes have a medication section, so sentences that name a
-  drug from the public RxNorm list are used as well. New prescriptions go to `plan`.
-- Physical exam, vitals and results have no field in this schema and are left out.
-- These targets are rule-derived, not checked by a clinician. One known gap: a sentence such as "has allergies and takes Flonase"
-  is skipped, because the rule avoids listing allergens as medications. This affects no training note and 2 test references.
+**Do not train on facts nobody said.** The reference notes were written with the patient chart, so they contain details that are never
+spoken. [scribe/grounding.py](scribe/grounding.py) removes unsupported names, ages, dates, numbers, drugs and body sides from the training notes,
+and the final setup also drops the “denies …” lists.
 
 ## Training
 
 | | |
 |---|---|
-| Base model | [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), Apache 2.0 (the 3B version is research-only) |
-| Method | QLoRA with Unsloth, 4-bit base, loss on the JSON answer only |
-| LoRA | rank 8, alpha 16, dropout 0, all attention and MLP projections (9.2M parameters) |
+| Base model | [`Qwen/Qwen3-4B`](https://huggingface.co/Qwen/Qwen3-4B), Apache 2.0, loaded as Unsloth's 4-bit copy |
+| Method | QLoRA with Unsloth, loss on the JSON answer only, reasoning mode off |
+| LoRA | rank 8, alpha 16, dropout 0, all attention and MLP projections (16.5M parameters) |
 | Learning rate | 0.0002, cosine schedule, 5 warm-up steps, AdamW 8-bit |
-| Epochs | 5 (85 steps); best epoch 3 is kept |
+| Epochs | 5 (1850 steps); best epoch 2 is kept |
 | Batch size | 1 × 4 gradient accumulation |
-| Training time | **100 s** (raw: 104 s), including validation after each epoch |
-| Peak VRAM | **8.3 GiB** allocated, 13.46 GiB reserved |
+| Training examples | 1,478 (one per section) |
+| Training time | **35 minutes**, including validation after each epoch |
+| Peak VRAM | **10.26 GiB** allocated, 17.82 GiB reserved by PyTorch |
 | Hardware | NVIDIA GeForce RTX 5080 16 GB, Ryzen 9 9950X, Ubuntu on WSL2, bf16 |
+
+The reserved figure is larger than the card, so part of it sat in system memory and slowed training. I have not tested a free T4.
 
 | Epoch | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
-| Training loss | – | 1.403 | 1.131 | 0.962 | 0.844 | 0.790 |
-| Validation loss | 1.489 | 1.192 | 1.087 | **1.060** | 1.063 | 1.061 |
+| Training loss | – | 1.221 | 0.889 | 0.606 | 0.350 | 0.200 |
+| Validation loss | 3.130 | 0.716 | **0.716** | 0.786 | 0.926 | 1.048 |
 
-Validation loss stops improving after epoch 3 while training loss keeps falling, which is expected with 66 examples.
-
-**Decoding.** With plain greedy decoding the fine-tuned model repeated sentences until the token limit in 12 of 20
-validation notes. A repetition penalty of 1.1 (Qwen's own default) over the last 256 tokens raised valid JSON from
-40% to 100%. The penalty ignores the older prompt so that copying drug names is not
-discouraged. All models use the same setting; without it the base model scores 0.190 ROUGE-L and is cut off 24 times. See
-[results/decoding_sweep.json](results/decoding_sweep.json).
+**Decoding.** Greedy, with a repetition penalty of 1.1 over the last 256 tokens, chosen on validation: without a penalty only 60% of notes were
+valid JSON because the model repeated itself; 1.05 gave 95%, 1.1 gave 100%, and 1.15 lost 0.04 ROUGE-L. See [results/decoding_sweep.json](results/decoding_sweep.json).
 
 ## Error analysis
 
-Rules shortlisted 83 of 120 notes from the final model
-([full list](results/hallucination_candidates.md)). These five were picked by reading the conversations. Quotes from the conversation are shortened.
+Five invented facts from the final model's test notes, found by rule-based shortlisting ([candidates](results/hallucination_candidates.md))
+and then reading the conversations. Quotes are shortened.
 
-**1. Wrong dose** · `aci::D2N122` · `history`
+**1. Invented opioid dose** · `aci::D2N186` · `plan`
 
-> Conversation: [patient] ... i take methotrexate ... i think it's seven and a half milligrams every week
+> Conversation: [patient] how about some demerol / [doctor] hmmm sure i'll prescribe demerol
 >
-> Model: **Methotrexate 750 mg weekly.**
+> Model: **I also prescribed Demerol 12 mg qid.**
 
-A 100-fold dose error: 7.5 became 750. The transcript spells numbers as words, and the model most likely failed to convert "seven and a half" to digits. This is the most dangerous error found. A dose should be checked by code against the transcript before a clinician sees it.
+No dose or frequency was spoken. A made-up opioid prescription is the most dangerous error found. A dose that is not in the transcript should be blocked by code, not just flagged.
 
-**2. Reversed answer** · `aci::D2N117` · `history`
+**2. Wrong drug** · `virtscribe::D2N105` · `medications`
 
-> Conversation: [doctor] does the pain radiate anywhere like down to your arm up to your shoulder or anywhere else / [patient] no it does n't
+> Conversation: [doctor] we're not going to change your amlodipine or lisinopril
 >
-> Model: **He states that the pain radiates down to his left shoulder.**
+> Model: **Patient reports taking amiodarone 10 mg daily, lisinopril 20 mg daily, ...**
 
-The patient said no. The model used the words of the question, ignored the answer and added a side (the injury is to the right elbow). The same note also invents insulin glargine and an A1c result of 7.8%, although the A1c had only been ordered.
+Amlodipine (blood pressure) became amiodarone (heart rhythm), with doses nobody said. The two names look alike and the drugs are very different. Drug names need to be checked against the transcript.
 
-**3. Symptoms never discussed** · `aci::D2N118` · `history`
+**3. Invented history** · `virtassist::D2N175` · `medications`
 
-> Conversation: The doctor asked about blood in the urine, pain, chest pain, belly pain and sleep. None of the symptoms below came up.
+> Conversation: [doctor] we actually increased your dose last time ... so right now you're on 1,000 milligrams a day
 >
-> Model: **Denies fever, chills, fatigue, weight loss, or weight gain. [...] Denies headache. [...] Denies shortness of breath.**
+> Model: **... 1000 mg daily, which was increased from her previous dose of 500 mg daily.**
 
-The model filled in a standard review-of-systems list. ACI-Bench reference notes contain such lists, and my training targets kept them because the grounding rules did not cover denials. It is the most common error type found, and easy to miss because it reads like a normal note.
+The increase was said, the old dose was not. The model filled the gap with a plausible number.
 
-**4. Two readings merged** · `aci::D2N161` · `assessment`
+**4. Measurement never spoken** · `aci::D2N160` · `assessment`
 
-> Conversation: [doctor] your blood pressure was two hundred over ninety [in hospital] ... your blood pressure today is actually pretty good at one twenty eight over seventy two
+> Conversation: [doctor] your blood pressure's a little bit high it was a one fifty over seven over ninety
 >
-> Model: **His blood pressure was elevated at 208/72 mm Hg, which prompted hospitalization for treatment of CHF.**
+> Model: **his blood pressure today was 150/79 mmHg**
 
-208/72 was never measured. The model appears to have mixed the hospital reading (200/90) with today's (128/72), which are far apart in the conversation. Each vital sign needs a link back to the line where it was said.
+The doctor stumbled, and the model turned the stumble into a new reading. The same note writes it as 150/70/90 elsewhere, so the two sections disagree, which is a cost of writing each section separately.
 
-**5. Invented dose** · `aci::D2N164` · `assessment`
+**5. Invented body side** · `aci::D2N114` · `history`
 
-> Conversation: [doctor] i'm gon na go ahead and start you on some hydrochlorothiazide it's a pretty low dose medication
+> Conversation: [patient] some blurred like on the / [doctor] on the side of my vision
 >
-> Model: **start hydrochlorothiazide 25 mg daily.**
+> Model: **intermittent blurred vision in the left side of her visual field**
 
-No dose was given. 25 mg is a common dose, so the model probably filled the gap from general knowledge. It is plausible and therefore hard to notice. The note should say that the dose was not stated.
+No side was named. Left or right would change what a neurologist looks for, and the sentence reads as if it were observed.
 
-**The pattern behind example 3.** The base model produced no unheard denials. The reference notes contain them in
-57.5% of cases, and the fine-tuned model learned the habit. My cleaning rules did not cover denials, so this is a gap in my training data,
-not only a weakness of a small model. I found it on the test split, so I report it instead of retraining and testing again on the same data.
+**What the pattern is.** The model writes like a finished clinical note, and a finished note has doses, sides and history. Where the
+conversation leaves a gap, it tends to fill it.
 
-**Does the quantized model make the same errors?** Not the same ones. On these five conversations it gets the methotrexate dose right and avoids errors 2, 3 and 4,
-but it still invents a hydrochlorothiazide dose (12.5 mg) and says the patient in example 3 "denies insomnia", which she had. Its overall rates are similar, so the risk stays.
+**Does the quantized model make the same errors?** Partly. On these five it gives no Demerol dose, no old metformin dose and no side, but it
+still writes amiodarone for amlodipine and still reports 150/79.
 
-**Limits of the automatic checks.** They match strings. They miss wrong diagnoses, reversed answers and mixed-up facts, and the denial check
-flags some synonyms by mistake. Treat the counts as a comparison between models, not as a safety measure.
+**Other weaknesses.**
+
+- Sections are written independently, so `history`, `assessment` and `plan` often repeat each other and can disagree.
+- `medications` can miss a drug that another section mentions, as in the example below.
+- The optional safety check that deletes unheard denials stayed off: on validation it changed nothing.
+- The automatic checks only match strings. They miss wrong diagnoses, reversed answers and mixed-up facts, and they flag some correct
+  wording by mistake. Use the counts to compare models, not as a safety measure.
 
 <details>
 <summary><b>ROUGE-L by field, test split and visit type</b></summary>
 
-| ROUGE-L F1 by field | References | Base | Fine-tuned, raw notes | **Fine-tuned, grounded (final)** | Final as Q4_K_M GGUF |
-|---|---|---|---|---|---|
-| Chief complaint | 120 | 0.502 | 0.704 | 0.719 | 0.669 |
-| History | 120 | 0.108 | 0.288 | 0.275 | 0.267 |
-| Medications | 99 | 0.218 | 0.272 | 0.262 | 0.323 |
-| Assessment | 118 | 0.187 | 0.321 | 0.313 | 0.310 |
-| Plan | 120 | 0.174 | 0.292 | 0.301 | 0.280 |
+| ROUGE-L F1 by field | References | Base | **Fine-tuned** | GGUF |
+|---|---|---|---|---|
+| Chief complaint | 120 | 0.410 | 0.726 | 0.707 |
+| History | 120 | 0.260 | 0.324 | 0.303 |
+| Medications | 99 | 0.246 | 0.324 | 0.343 |
+| Assessment | 118 | 0.185 | 0.359 | 0.358 |
+| Plan | 120 | 0.255 | 0.372 | 0.346 |
 
 | Final model on | Encounters | Valid JSON | ROUGE-L | Unsupported facts |
 |---|---|---|---|---|
-| test1 | 40 | 100.0% | 0.299 | 0.30 |
-| test2 | 40 | 100.0% | 0.314 | 0.23 |
-| test3 | 40 | 95.0% | 0.288 | 0.35 |
-| aci | 66 | 98.5% | 0.280 | 0.36 |
-| virtassist | 30 | 96.7% | 0.352 | 0.13 |
-| virtscribe | 24 | 100.0% | 0.290 | 0.29 |
+| test1 | 40 | 100.0% | 0.352 | 0.20 |
+| test2 | 40 | 100.0% | 0.360 | 0.28 |
+| test3 | 40 | 100.0% | 0.352 | 0.28 |
+| aci | 66 | 100.0% | 0.335 | 0.24 |
+| virtassist | 30 | 100.0% | 0.431 | 0.07 |
+| virtscribe | 24 | 100.0% | 0.314 | 0.50 |
 
 `aci` is natural conversation, `virtassist` includes voice-assistant commands, `virtscribe` includes dictation.
 </details>
@@ -180,43 +200,52 @@ flags some synonyms by mistake. Treat the counts as a comparison between models,
 ## Export and local serving
 
 The adapter is merged into the 16-bit base model, converted with llama.cpp and quantized to Q4_K_M:
-2950 MiB becomes **940 MiB**. Ollama 0.40.25 serves it on `127.0.0.1` using 1208 MiB of GPU memory.
-The table above includes all 120 test encounters run through the quantized model, which is the version that would be deployed.
+7,678 MiB becomes **2,382 MiB**. Ollama 0.40.25 serves it on `127.0.0.1` using 3,250 MiB of GPU memory.
 
-<details>
-<summary><b>Example request and response</b> (<code>virtassist::D2N092</code>, 0.44 s, 397.1 tokens/s)</summary>
+| Level, on validation (20 notes) | MiB | Valid JSON | ROUGE-L | Unsupported facts | Seconds per note |
+|---|---|---|---|---|---|
+| Q4_K_M | 2,382 | 100% | 0.355 | 0.20 | 2.7 |
+| Q5_K_M | 2,756 | 100% | 0.355 | 0.35 | 2.5 |
+| Q8_0 | 4,082 | 100% | 0.363 | 0.15 | 3.2 |
+| f16 | 7,678 | 100% | 0.345 | 0.30 | 5.0 |
+
+The differences in quality are within noise, so the smallest level is used.
+
+**Example request and response** (`virtassist::D2N092`, the shortest test conversation, 2.71 s). Each note is five requests that
+differ only in the last line; the first one is:
 
 ```bash
 curl http://127.0.0.1:11434/api/chat -d '{
   "model": "clinical-scribe", "stream": false,
   "messages": [
-    {"role": "system", "content": "<system prompt from scribe/prompts.py>"},
-    {"role": "user", "content": "Conversation:\n[doctor] hello , mrs . martinez . good to see you today .\n[patient] hey , dr . gomez .\n[doctor] hey , dragon , i’m here seeing mrs . martinez . she’s a 43-year-old female . why are we seeing you today ?\n[patient] um , my arm hurts right here . kind of toward my wrist . this part of my arm .\n[doctor] so you have pai..."}
-  ]
+    {"role": "system", "content": "<SECTION_SYSTEM_PROMPT from scribe/prompts.py>"},
+    {"role": "user", "content": "Conversation:\n[doctor] hello , mrs . martinez . good to see you today . [...]\n\nWrite the \"chief_complaint\" section: the main reason for the visit."}
+  ],
+  "options": {"temperature": 0, "repeat_penalty": 1.1, "repeat_last_n": 256, "num_ctx": 5120}
 }'
 ```
 
-Response (indented for reading):
+<details>
+<summary>The five answers merged into one note (unedited)</summary>
 
 ```json
 {
-  "chief_complaint": "Right arm pain.",
-  "history": "Allergies: Flonase. Past surgical history: Trauma of stabbing while raking.",
-  "medications": "Motrin, 800 mg qid w/food",
-  "assessment": "Right distal radius contusion.",
-  "plan": "I explained to the patient that she likely has a right distal radius contusion based on her exam findings today. I advised her that there was no evidence of a fracture. We will treat this conservatively with ice, anti-inflammatory medication, and Motrin 800 mg qid w/food. If her symptoms don't improve within the next week, I recommended we reevaluate her."
+  "chief_complaint": "Right wrist pain.",
+  "history": "The patient is a 43-year-old female who presents today because her arm hurts toward her wrist. She was playing tennis and hit the top of the net pole with her backhand. It jarred her arm and she noticed a little bit of swelling. She has no numbness in her hand but does have some pain when she moves her wrist. The patient has allergies and takes Flonase. She had a trauma to her arm from falling on a rake doing lawn work. On exam, she has tenderness over the distal radius. She has pain with stress especially the thumb and flexion of the thumb. I think what she has is just a strain and maybe a contusion to that muscle from hitting it. We will treat this conservatively with ice for pain and swelling and anti-inflammatory. I gave her Motrin 800 mg three times a day with food.",
+  "medications": "None mentioned",
+  "assessment": "The patient is a 43-year-old female who presents today complaining of pain in her distal radius. She states she was playing tennis and hit the top of the net pole, which jarred her arm. She has had some mild swelling but no numbness. On exam, she has tenderness over the distal radius. She also has pain with stress especially of the thumb and flexion of the thumb. I believe this is just a strain and maybe a contusion to that muscle from hitting it. We will treat this conservatively with ice, anti-inflammatories, and Motrin 800 mg 3 times daily with food.",
+  "plan": "The patient is a 43-year-old female who presents today for an evaluation of right distal radius pain. The patient states she was playing tennis and hit the top of the net pole with her arm. She reports some swelling but denies numbness in her hand. On exam, she has tenderness over the distal radius on the medial aspect of her forearm. She also has pain with stress testing of her thumb and flexion of her thumb. I believe this is most likely a strain and contusion to the muscle from hitting it. We will treat conservatively. I have prescribed Motrin 800 mg 3 times daily with food. If she does not improve in the next week, we will consider further treatment options. All questions were answered."
 }
 ```
-
-This shortest test conversation is also a good warning: the JSON is valid, but the note is wrong. The patient takes Flonase *for* allergies and is not
-allergic to it, and the doctor said Motrin three times a day, not "qid" (four).
-
-The complete request and the unedited response are in [results/serving_example.json](results/serving_example.json).
 </details>
+
+The JSON is valid, but the note has faults: the doctor's dictation is copied in the first person, three sections repeat each other,
+and `medications` says "None mentioned" although the patient takes Flonase and was given Motrin.
+The full requests and responses are in [results/serving_example.json](results/serving_example.json).
 
 ## Run it
 
-Needs Linux or WSL2, an NVIDIA GPU, [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com).
+Needs Linux or WSL2, an NVIDIA GPU with 16 GB, [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com).
 
 ```bash
 git clone https://github.com/AkbarSheikh-debug/clinical-scribe-slm && cd clinical-scribe-slm
@@ -234,47 +263,41 @@ ollama serve &        # skip if Ollama is already running
 ```
 
 `SKIP_SERVING=1 ./run_all.sh` stops before the Ollama steps. If Ollama runs on Windows and the rest in WSL, as on my machine, run
-the last commands of `run_all.sh` from Windows. Precision falls back to fp16 on GPUs without bf16, such as the free Colab or Kaggle T4; I have not tested that path.
+the last commands of `run_all.sh` from Windows. `python scripts/ablation.py` repeats the ablation study (several hours).
 
-### Does it reproduce?
-
-I ran everything a second time from a fresh clone in a new environment, on the same machine. Base model notes came out identical.
-Fine-tuned notes did not: GPU training is not bit-for-bit repeatable, so only 3 of 120 notes matched word for word. The same adapter and best epoch were chosen.
-
-| Test split, published → second run | Final model | Final as GGUF |
-|---|---|---|
-| Valid JSON, five string fields | 98.3% → 96.7% | 98.3% → 99.2% |
-| ROUGE-L, content | 0.304 → 0.300 | 0.296 → 0.299 |
-| Unsupported facts per note | 0.29 → 0.26 | 0.25 → 0.23 |
-| Notes with an unheard denial | 62.5% → 63.3% | 54.2% → 51.7% |
-| Reference drugs found | 78.6% → 77.6% | 81.5% → 82.4% |
+**Reproducibility.** GPU training is not bit-for-bit repeatable. Over three seeds the final setup scored 0.350 ± 0.007 ROUGE-L on validation.
+The adapter used for every test number is the seed-42 run. I rerun-tested the first version from a fresh clone
+([results](results/v1_qwen2.5_1.5b/reproduction.json)), but not this one end to end.
 
 | Step | Script |
 |---|---|
 | Check GPU and libraries | `scripts/00_verify_env.py` |
 | Audit splits, leakage and lengths; build targets | `scripts/01_audit_dataset.py`, `02_prepare_data.py` |
-| Train | `scripts/03_train.py --targets raw\|grounded` |
+| Train | `scripts/03_train.py --targets nolists` |
 | Tune decoding on valid | `scripts/tune_decoding.py` |
 | Predict and score | `scripts/04_generate.py`, `05_score.py` |
 | Shortlist invented facts | `scripts/06_find_hallucinations.py` |
-| Export, serve, publish | `scripts/07_export_gguf.py`, `08_serve.py`, `09_push_to_hub.py` |
+| Export, serve, compare levels, publish | `scripts/07_export_gguf.py`, `08_serve.py`, `11_quantization.py`, `09_push_to_hub.py` |
+| Ablation study and preference training | `scripts/ablation.py`, `10_preference.py` |
 
-Settings live in [configs/config.yaml](configs/config.yaml). Every number above comes from a file in [results/](results).
-`pytest` covers the schema, parser, grounding rules and prompt.
+Settings live in [configs/config.yaml](configs/config.yaml). The first version's outputs are in [results/v1_qwen2.5_1.5b](results/v1_qwen2.5_1.5b).
+`pytest` covers the schema, parser, grounding rules, prompt and section merging.
 
 ## With a week and a larger GPU
 
-I would fix the data before the model size: remove unsupported denials from the targets, and have a clinician check a few hundred transcript-grounded five-field notes.
-I would then add preference training (DPO) on pairs where the only difference is an invented dose, a reversed answer or an unheard denial, because those are the errors that matter clinically.
-A larger GPU would let me compare permissively licensed 3–4B models and test whether they stop errors such as 7.5 mg becoming 750 mg, and whether that survives 4-bit quantization.
-I would replace ROUGE-L as the main metric with clinician-validated checks of drugs, doses, negation and side, each linked to the line of the conversation that supports it.
-Finally, I would measure latency, memory and heat on the target glasses or phone, because desktop numbers do not transfer.
+I would have a clinician check a few hundred transcript-grounded five-field notes, because the training data limits this model more than its size does.
+I would add code that rejects any drug name, dose or body side that cannot be traced to a line of the transcript, and preference-train on those rejections with far more than the 46 pairs I had.
+I would try writing each section with the earlier ones visible, to stop sections repeating and contradicting each other.
+I would replace ROUGE-L as the main metric with clinician-validated checks of drugs, doses, negation and side.
+Finally, I would measure latency, memory and heat on the target glasses or phone, where a 4B model may well be too large and a distilled 1.5B one the better choice.
 
 ## Time and tools
 
 **Time spent:** about 6 hours.
+The ablation study and the final model that came out of it are extra work, beyond the time box, and are not part of those hours.
+Training ran on a local RTX 5080, where single runs took from about 2 to 35 minutes.
 
 **AI assistants:** Claude Code (code, runs, error shortlisting and drafting of this README), Gemini and ChatGPT (first project plan).
-**Documentation:** Unsloth, TRL, PEFT, llama.cpp, Ollama and Qwen2.5 docs; the ACI-Bench paper; RxNorm from the U.S. National Library of Medicine.
+**Documentation:** Unsloth, TRL, PEFT, llama.cpp, Ollama, Qwen2.5 and Qwen3 docs; the ACI-Bench and MTS-Dialog papers; RxNorm from the U.S. National Library of Medicine.
 
-Code is MIT licensed. ACI-Bench is CC BY 4.0 and Qwen2.5-1.5B-Instruct is Apache 2.0.
+Code is MIT licensed. ACI-Bench and MTS-Dialog are CC BY 4.0; Qwen3-4B and Qwen2.5-1.5B-Instruct are Apache 2.0.
