@@ -239,16 +239,16 @@
   },
   {
     "variant": "qwen3_combined",
-    "seeds": 1,
+    "seeds": 3,
     "strict_json": 1.0,
-    "rouge_l": 0.3558,
-    "rouge_l_content": 0.3558,
-    "unsupported_facts_per_note": 0.15,
-    "notes_with_unheard_denials": 0.1,
+    "rouge_l": 0.3497,
+    "rouge_l_content": 0.3497,
+    "unsupported_facts_per_note": 0.2,
+    "notes_with_unheard_denials": 0.1167,
     "drug_recall": 0.9348,
-    "median_words": 304.5,
-    "rouge_l_std": 0.0,
-    "training_seconds": 2082.9,
+    "median_words": 259.5,
+    "rouge_l_std": 0.0071,
+    "training_seconds": 2332.4,
     "peak_vram_reserved_gib": 17.82
   }
 ]
