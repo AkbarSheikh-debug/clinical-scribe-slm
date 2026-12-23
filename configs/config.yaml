@@ -43,6 +43,13 @@ training:
   mts: false                         # add MTS-Dialog sections to the training data
   aci_repeat: 1                      # how often the ACI-Bench rows are repeated when mixed with MTS-Dialog
 
+preference:                          # optional DPO stage (scripts/10_preference.py)
+  samples: 4                         # notes sampled per training conversation
+  temperature: 0.8
+  beta: 0.1
+  learning_rate: 5.0e-5
+  epochs: 1
+
 inference:
   max_new_tokens: 1280               # longest reference note is 1148 tokens
   batch_size: 10
