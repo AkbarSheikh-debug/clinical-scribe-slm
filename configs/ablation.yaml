@@ -31,3 +31,5 @@ variants:
   # Added after screening seed 42: combinations of the changes that helped on validation.
   combined:      {targets: nolists, set: [prompt=strict_denials, training.epochs=10]}
   sections_combined: {targets: nolists, set: [mode=sections, training.mts=true]}
+  # Added after all screening runs: the larger model together with the recipe that cut denials.
+  qwen3_combined: {targets: nolists, set: [model.name=unsloth/Qwen3-4B-unsloth-bnb-4bit, mode=sections, training.mts=true, inference.batch_size=4]}
