@@ -1,0 +1,19 @@
+{
+  "variant": "sections_mts",
+  "seed": 42,
+  "targets": "grounded",
+  "overrides": [
+    "mode=sections",
+    "training.mts=true"
+  ],
+  "strict_json": 1.0,
+  "rouge_l": 0.3174,
+  "rouge_l_content": 0.3174,
+  "unsupported_facts_per_note": 0.15,
+  "notes_with_unheard_denials": 0.6,
+  "drug_recall": 0.913,
+  "median_words": 256.5,
+  "best_epoch": 2,
+  "training_seconds": 1244.1,
+  "peak_vram_reserved_gib": 13.42
+}

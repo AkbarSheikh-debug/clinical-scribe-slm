@@ -1,0 +1,74 @@
+{
+  "base_model": "unsloth/Qwen3-4B-unsloth-bnb-4bit",
+  "targets": "grounded",
+  "mode": "full",
+  "train_rows": 66,
+  "valid_rows": 20,
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "training": {
+    "batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "epochs": 5,
+    "learning_rate": 0.0002,
+    "scheduler": "cosine",
+    "warmup_steps": 5,
+    "weight_decay": 0.01,
+    "optimizer": "adamw_8bit",
+    "mts": false,
+    "aci_repeat": 1
+  },
+  "effective_batch_size": 4,
+  "optimizer_steps": 85,
+  "trainable_parameters": 16515072,
+  "precision": "bf16",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "training_seconds": 251.2,
+  "peak_vram_allocated_gib": 10.41,
+  "peak_vram_reserved_gib": 16.8,
+  "best_epoch": 3,
+  "epochs": [
+    {
+      "epoch": 0,
+      "train_loss": null,
+      "eval_loss": 2.213946
+    },
+    {
+      "epoch": 1,
+      "train_loss": 1.513,
+      "eval_loss": 1.135705
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0675,
+      "eval_loss": 1.01047
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8913,
+      "eval_loss": 0.979751
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7716,
+      "eval_loss": 0.993272
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.7198,
+      "eval_loss": 0.995088
+    }
+  ]
+}

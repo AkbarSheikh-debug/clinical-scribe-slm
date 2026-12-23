@@ -7,7 +7,7 @@ paths:
   results: results
 
 model:
-  name: Qwen/Qwen2.5-1.5B-Instruct   # Apache 2.0 (the 3B variant is research-only)
+  name: unsloth/Qwen3-4B-unsloth-bnb-4bit   # Qwen3-4B, Apache 2.0, pre-quantized to 4-bit
   max_seq_length: 4608               # longest training example is 4409 tokens (results/dataset_audit.json)
   load_in_4bit: true
 
@@ -18,6 +18,13 @@ dataset:
   train: [train]
   valid: [valid]
   test: [test1, test2, test3]        # never used for parser rules, prompts or model choice
+  mts:                               # optional extra training data, off unless training.mts is true
+    url: https://raw.githubusercontent.com/abachaa/MTS-Dialog/{revision}/Main-Dataset/MTS-Dialog-TrainingSet.csv
+    revision: 3ff0801933608d6f570468c13125125fb5cabdea
+    sha256: 65a28681dd59fc159681ea026e44610f2af7bc64a0e7f892d763eb03d9f503dc
+
+mode: sections                       # full: one call writes the note; sections: one call per field
+final: nolists                       # targets of the final adapter, chosen by the ablation study on valid
 
 lora:
   r: 8
@@ -34,14 +41,24 @@ training:
   warmup_steps: 5
   weight_decay: 0.01
   optimizer: adamw_8bit
+  mts: true                          # add MTS-Dialog sections to the training data
+  aci_repeat: 1                      # how often the ACI-Bench rows are repeated when mixed with MTS-Dialog
+
+preference:                          # optional DPO stage (scripts/10_preference.py)
+  samples: 4                         # notes sampled per training conversation
+  temperature: 0.8
+  beta: 0.1
+  learning_rate: 5.0e-5
+  epochs: 1
 
 inference:
   max_new_tokens: 1280               # longest reference note is 1148 tokens
-  batch_size: 10
+  batch_size: 4
   repeat_penalty: 1.1                # chosen on valid, see results/decoding_sweep.json
   repeat_last_n: 256                 # the penalty covers recent output, not the whole prompt
 
 export:
+  merge_base: Qwen/Qwen3-4B          # 16-bit weights the adapter is merged into
   quantization: Q4_K_M
   ollama_model: clinical-scribe
   num_ctx: 5120                      # must hold the longest prompt plus max_new_tokens

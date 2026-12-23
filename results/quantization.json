@@ -1,0 +1,42 @@
+{
+  "Q4_K_M": {
+    "mib": 2381.6,
+    "strict_json": 1.0,
+    "rouge_l": 0.355,
+    "unsupported_facts_per_note": 0.2,
+    "notes_with_unheard_denials": 0.1,
+    "drug_recall": 0.9348,
+    "median_seconds_per_note": 2.68,
+    "median_output_tokens_per_second": 208.4
+  },
+  "Q5_K_M": {
+    "mib": 2755.7,
+    "strict_json": 1.0,
+    "rouge_l": 0.355,
+    "unsupported_facts_per_note": 0.35,
+    "notes_with_unheard_denials": 0.15,
+    "drug_recall": 0.9565,
+    "median_seconds_per_note": 2.53,
+    "median_output_tokens_per_second": 192.3
+  },
+  "Q8_0": {
+    "mib": 4082.1,
+    "strict_json": 1.0,
+    "rouge_l": 0.3627,
+    "unsupported_facts_per_note": 0.15,
+    "notes_with_unheard_denials": 0.15,
+    "drug_recall": 0.9348,
+    "median_seconds_per_note": 3.17,
+    "median_output_tokens_per_second": 151.2
+  },
+  "f16": {
+    "mib": 7678.3,
+    "strict_json": 1.0,
+    "rouge_l": 0.3455,
+    "unsupported_facts_per_note": 0.3,
+    "notes_with_unheard_denials": 0.2,
+    "drug_recall": 0.913,
+    "median_seconds_per_note": 5.04,
+    "median_output_tokens_per_second": 94.5
+  }
+}

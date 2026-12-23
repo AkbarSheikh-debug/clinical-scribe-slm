@@ -1,0 +1,45 @@
+{
+  "model": "grounded (PyTorch, 4-bit), test split",
+  "examples": [
+    {
+      "sample_id": "aci::D2N122",
+      "field": "history",
+      "category": "Wrong dose",
+      "said": "[patient] ... i take methotrexate ... i think it's seven and a half milligrams every week",
+      "generated": "Methotrexate 750 mg weekly.",
+      "note": "A 100-fold dose error: 7.5 became 750. The transcript spells numbers as words, and the model most likely failed to convert \"seven and a half\" to digits. This is the most dangerous error found. A dose should be checked by code against the transcript before a clinician sees it."
+    },
+    {
+      "sample_id": "aci::D2N117",
+      "field": "history",
+      "category": "Reversed answer",
+      "said": "[doctor] does the pain radiate anywhere like down to your arm up to your shoulder or anywhere else / [patient] no it does n't",
+      "generated": "He states that the pain radiates down to his left shoulder.",
+      "note": "The patient said no. The model used the words of the question, ignored the answer and added a side (the injury is to the right elbow). The same note also invents insulin glargine and an A1c result of 7.8%, although the A1c had only been ordered."
+    },
+    {
+      "sample_id": "aci::D2N118",
+      "field": "history",
+      "category": "Symptoms never discussed",
+      "said": "The doctor asked about blood in the urine, pain, chest pain, belly pain and sleep. None of the symptoms below came up.",
+      "generated": "Denies fever, chills, fatigue, weight loss, or weight gain. [...] Denies headache. [...] Denies shortness of breath.",
+      "note": "The model filled in a standard review-of-systems list. ACI-Bench reference notes contain such lists, and my training targets kept them because the grounding rules did not cover denials. It is the most common error type found, and easy to miss because it reads like a normal note."
+    },
+    {
+      "sample_id": "aci::D2N161",
+      "field": "assessment",
+      "category": "Two readings merged",
+      "said": "[doctor] your blood pressure was two hundred over ninety [in hospital] ... your blood pressure today is actually pretty good at one twenty eight over seventy two",
+      "generated": "His blood pressure was elevated at 208/72 mm Hg, which prompted hospitalization for treatment of CHF.",
+      "note": "208/72 was never measured. The model appears to have mixed the hospital reading (200/90) with today's (128/72), which are far apart in the conversation. Each vital sign needs a link back to the line where it was said."
+    },
+    {
+      "sample_id": "aci::D2N164",
+      "field": "assessment",
+      "category": "Invented dose",
+      "said": "[doctor] i'm gon na go ahead and start you on some hydrochlorothiazide it's a pretty low dose medication",
+      "generated": "start hydrochlorothiazide 25 mg daily.",
+      "note": "No dose was given. 25 mg is a common dose, so the model probably filled the gap from general knowledge. It is plausible and therefore hard to notice. The note should say that the dose was not stated."
+    }
+  ]
+}

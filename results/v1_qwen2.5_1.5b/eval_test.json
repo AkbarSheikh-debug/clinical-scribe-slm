@@ -1,0 +1,762 @@
+{
+  "reference": {
+    "unsupported_facts_per_note": 1.075,
+    "notes_with_unsupported_facts": 0.6583,
+    "unheard_denials_per_note": 0.8583,
+    "notes_with_unheard_denials": 0.575,
+    "median_words": 318.0
+  },
+  "base": {
+    "examples": 120,
+    "strict_json": 0.0,
+    "strict_json_ci95": [
+      0.0,
+      0.0
+    ],
+    "five_fields_any_shape": 0.9417,
+    "truncated": 0,
+    "rouge_l": 0.0,
+    "rouge_l_ci95": [
+      0.0,
+      0.0
+    ],
+    "rouge_l_valid_only": null,
+    "rouge_l_content": 0.1824,
+    "rouge_l_content_ci95": [
+      0.1735,
+      0.192
+    ],
+    "unsupported_facts_per_note": 0.1417,
+    "notes_with_unsupported_facts": 0.1083,
+    "unheard_denials_per_note": 0.0,
+    "notes_with_unheard_denials": 0,
+    "drug_recall": 0.7764,
+    "median_words": 99.0,
+    "rouge_l_by_field": {
+      "chief_complaint": {
+        "rouge_l": 0.5019,
+        "references": 120
+      },
+      "history": {
+        "rouge_l": 0.1085,
+        "references": 120
+      },
+      "medications": {
+        "rouge_l": 0.2182,
+        "references": 99
+      },
+      "assessment": {
+        "rouge_l": 0.1871,
+        "references": 118
+      },
+      "plan": {
+        "rouge_l": 0.1743,
+        "references": 120
+      }
+    },
+    "by_split": {
+      "test1": {
+        "examples": 40,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.175
+      },
+      "test2": {
+        "examples": 40,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.15
+      },
+      "test3": {
+        "examples": 40,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.1
+      }
+    },
+    "by_subset": {
+      "aci": {
+        "examples": 66,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.0606
+      },
+      "virtassist": {
+        "examples": 30,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.2
+      },
+      "virtscribe": {
+        "examples": 24,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.2917
+      }
+    }
+  },
+  "base_no_penalty": {
+    "examples": 120,
+    "strict_json": 0.0,
+    "strict_json_ci95": [
+      0.0,
+      0.0
+    ],
+    "five_fields_any_shape": 0.7333,
+    "truncated": 24,
+    "rouge_l": 0.0,
+    "rouge_l_ci95": [
+      0.0,
+      0.0
+    ],
+    "rouge_l_valid_only": null,
+    "rouge_l_content": 0.1896,
+    "rouge_l_content_ci95": [
+      0.1767,
+      0.2023
+    ],
+    "unsupported_facts_per_note": 0.0833,
+    "notes_with_unsupported_facts": 0.0667,
+    "unheard_denials_per_note": 0.0,
+    "notes_with_unheard_denials": 0,
+    "drug_recall": 0.6805,
+    "median_words": 163.5,
+    "rouge_l_by_field": {
+      "chief_complaint": {
+        "rouge_l": 0.3701,
+        "references": 120
+      },
+      "history": {
+        "rouge_l": 0.126,
+        "references": 120
+      },
+      "medications": {
+        "rouge_l": 0.1735,
+        "references": 99
+      },
+      "assessment": {
+        "rouge_l": 0.1417,
+        "references": 118
+      },
+      "plan": {
+        "rouge_l": 0.1587,
+        "references": 120
+      }
+    },
+    "by_split": {
+      "test1": {
+        "examples": 40,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.1
+      },
+      "test2": {
+        "examples": 40,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.025
+      },
+      "test3": {
+        "examples": 40,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.125
+      }
+    },
+    "by_subset": {
+      "aci": {
+        "examples": 66,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.0758
+      },
+      "virtassist": {
+        "examples": 30,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.0
+      },
+      "virtscribe": {
+        "examples": 24,
+        "strict_json": 0.0,
+        "rouge_l": 0.0,
+        "unsupported_facts_per_note": 0.2083
+      }
+    },
+    "rouge_l_change_vs_base": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "rouge_l_content_change_vs_base": {
+      "mean": 0.0073,
+      "ci95": [
+        -0.0068,
+        0.0211
+      ]
+    },
+    "unsupported_facts_change_vs_base": {
+      "mean": -0.0583,
+      "ci95": [
+        -0.125,
+        0.0083
+      ]
+    }
+  },
+  "raw": {
+    "examples": 120,
+    "strict_json": 0.975,
+    "strict_json_ci95": [
+      0.9417,
+      1.0
+    ],
+    "five_fields_any_shape": 0.975,
+    "truncated": 3,
+    "rouge_l": 0.3065,
+    "rouge_l_ci95": [
+      0.2892,
+      0.3222
+    ],
+    "rouge_l_valid_only": 0.3144,
+    "rouge_l_content": 0.3096,
+    "rouge_l_content_ci95": [
+      0.2947,
+      0.3243
+    ],
+    "unsupported_facts_per_note": 1.2417,
+    "notes_with_unsupported_facts": 0.7417,
+    "unheard_denials_per_note": 2.1667,
+    "notes_with_unheard_denials": 0.6083,
+    "drug_recall": 0.8051,
+    "median_words": 314.0,
+    "rouge_l_by_field": {
+      "chief_complaint": {
+        "rouge_l": 0.7036,
+        "references": 120
+      },
+      "history": {
+        "rouge_l": 0.2876,
+        "references": 120
+      },
+      "medications": {
+        "rouge_l": 0.2724,
+        "references": 99
+      },
+      "assessment": {
+        "rouge_l": 0.3207,
+        "references": 118
+      },
+      "plan": {
+        "rouge_l": 0.292,
+        "references": 120
+      }
+    },
+    "by_split": {
+      "test1": {
+        "examples": 40,
+        "strict_json": 0.95,
+        "rouge_l": 0.2938,
+        "unsupported_facts_per_note": 1.35
+      },
+      "test2": {
+        "examples": 40,
+        "strict_json": 0.975,
+        "rouge_l": 0.321,
+        "unsupported_facts_per_note": 1.175
+      },
+      "test3": {
+        "examples": 40,
+        "strict_json": 1.0,
+        "rouge_l": 0.3048,
+        "unsupported_facts_per_note": 1.2
+      }
+    },
+    "by_subset": {
+      "aci": {
+        "examples": 66,
+        "strict_json": 0.9697,
+        "rouge_l": 0.2821,
+        "unsupported_facts_per_note": 1.6667
+      },
+      "virtassist": {
+        "examples": 30,
+        "strict_json": 0.9667,
+        "rouge_l": 0.3667,
+        "unsupported_facts_per_note": 0.9
+      },
+      "virtscribe": {
+        "examples": 24,
+        "strict_json": 1.0,
+        "rouge_l": 0.2985,
+        "unsupported_facts_per_note": 0.5
+      }
+    },
+    "rouge_l_change_vs_base": {
+      "mean": 0.3065,
+      "ci95": [
+        0.2892,
+        0.3222
+      ]
+    },
+    "rouge_l_content_change_vs_base": {
+      "mean": 0.1273,
+      "ci95": [
+        0.1093,
+        0.1448
+      ]
+    },
+    "unsupported_facts_change_vs_base": {
+      "mean": 1.1,
+      "ci95": [
+        0.9,
+        1.3
+      ]
+    }
+  },
+  "grounded": {
+    "examples": 120,
+    "strict_json": 0.9833,
+    "strict_json_ci95": [
+      0.9583,
+      1.0
+    ],
+    "five_fields_any_shape": 0.9833,
+    "truncated": 1,
+    "rouge_l": 0.3002,
+    "rouge_l_ci95": [
+      0.2857,
+      0.3144
+    ],
+    "rouge_l_valid_only": 0.3053,
+    "rouge_l_content": 0.3039,
+    "rouge_l_content_ci95": [
+      0.2905,
+      0.3167
+    ],
+    "unsupported_facts_per_note": 0.2917,
+    "notes_with_unsupported_facts": 0.2,
+    "unheard_denials_per_note": 1.5667,
+    "notes_with_unheard_denials": 0.625,
+    "drug_recall": 0.7859,
+    "median_words": 297.5,
+    "rouge_l_by_field": {
+      "chief_complaint": {
+        "rouge_l": 0.7194,
+        "references": 120
+      },
+      "history": {
+        "rouge_l": 0.2745,
+        "references": 120
+      },
+      "medications": {
+        "rouge_l": 0.2615,
+        "references": 99
+      },
+      "assessment": {
+        "rouge_l": 0.3134,
+        "references": 118
+      },
+      "plan": {
+        "rouge_l": 0.3011,
+        "references": 120
+      }
+    },
+    "by_split": {
+      "test1": {
+        "examples": 40,
+        "strict_json": 1.0,
+        "rouge_l": 0.2987,
+        "unsupported_facts_per_note": 0.3
+      },
+      "test2": {
+        "examples": 40,
+        "strict_json": 1.0,
+        "rouge_l": 0.3142,
+        "unsupported_facts_per_note": 0.225
+      },
+      "test3": {
+        "examples": 40,
+        "strict_json": 0.95,
+        "rouge_l": 0.2878,
+        "unsupported_facts_per_note": 0.35
+      }
+    },
+    "by_subset": {
+      "aci": {
+        "examples": 66,
+        "strict_json": 0.9848,
+        "rouge_l": 0.2804,
+        "unsupported_facts_per_note": 0.3636
+      },
+      "virtassist": {
+        "examples": 30,
+        "strict_json": 0.9667,
+        "rouge_l": 0.3517,
+        "unsupported_facts_per_note": 0.1333
+      },
+      "virtscribe": {
+        "examples": 24,
+        "strict_json": 1.0,
+        "rouge_l": 0.2905,
+        "unsupported_facts_per_note": 0.2917
+      }
+    },
+    "rouge_l_change_vs_base": {
+      "mean": 0.3002,
+      "ci95": [
+        0.2857,
+        0.3144
+      ]
+    },
+    "rouge_l_content_change_vs_base": {
+      "mean": 0.1215,
+      "ci95": [
+        0.1049,
+        0.1372
+      ]
+    },
+    "unsupported_facts_change_vs_base": {
+      "mean": 0.15,
+      "ci95": [
+        0.0083,
+        0.3083
+      ]
+    }
+  },
+  "grounded_guard": {
+    "examples": 120,
+    "strict_json": 0.9833,
+    "strict_json_ci95": [
+      0.9583,
+      1.0
+    ],
+    "five_fields_any_shape": 0.9833,
+    "truncated": 1,
+    "rouge_l": 0.3014,
+    "rouge_l_ci95": [
+      0.2868,
+      0.3158
+    ],
+    "rouge_l_valid_only": 0.3065,
+    "rouge_l_content": 0.3051,
+    "rouge_l_content_ci95": [
+      0.2917,
+      0.3182
+    ],
+    "unsupported_facts_per_note": 0.2917,
+    "notes_with_unsupported_facts": 0.2,
+    "unheard_denials_per_note": 0.925,
+    "notes_with_unheard_denials": 0.5833,
+    "drug_recall": 0.7859,
+    "median_words": 294.5,
+    "rouge_l_by_field": {
+      "chief_complaint": {
+        "rouge_l": 0.7194,
+        "references": 120
+      },
+      "history": {
+        "rouge_l": 0.2765,
+        "references": 120
+      },
+      "medications": {
+        "rouge_l": 0.2616,
+        "references": 99
+      },
+      "assessment": {
+        "rouge_l": 0.3136,
+        "references": 118
+      },
+      "plan": {
+        "rouge_l": 0.3011,
+        "references": 120
+      }
+    },
+    "notes_changed_by_guard": 0.2417,
+    "denied_items_removed": 141,
+    "by_split": {
+      "test1": {
+        "examples": 40,
+        "strict_json": 1.0,
+        "rouge_l": 0.3007,
+        "unsupported_facts_per_note": 0.3
+      },
+      "test2": {
+        "examples": 40,
+        "strict_json": 1.0,
+        "rouge_l": 0.3148,
+        "unsupported_facts_per_note": 0.225
+      },
+      "test3": {
+        "examples": 40,
+        "strict_json": 0.95,
+        "rouge_l": 0.2887,
+        "unsupported_facts_per_note": 0.35
+      }
+    },
+    "by_subset": {
+      "aci": {
+        "examples": 66,
+        "strict_json": 0.9848,
+        "rouge_l": 0.2815,
+        "unsupported_facts_per_note": 0.3636
+      },
+      "virtassist": {
+        "examples": 30,
+        "strict_json": 0.9667,
+        "rouge_l": 0.3529,
+        "unsupported_facts_per_note": 0.1333
+      },
+      "virtscribe": {
+        "examples": 24,
+        "strict_json": 1.0,
+        "rouge_l": 0.2916,
+        "unsupported_facts_per_note": 0.2917
+      }
+    },
+    "rouge_l_change_vs_base": {
+      "mean": 0.3014,
+      "ci95": [
+        0.2868,
+        0.3158
+      ]
+    },
+    "rouge_l_content_change_vs_base": {
+      "mean": 0.1227,
+      "ci95": [
+        0.1061,
+        0.1383
+      ]
+    },
+    "unsupported_facts_change_vs_base": {
+      "mean": 0.15,
+      "ci95": [
+        0.0083,
+        0.3083
+      ]
+    }
+  },
+  "gguf": {
+    "examples": 120,
+    "strict_json": 0.9833,
+    "strict_json_ci95": [
+      0.9583,
+      1.0
+    ],
+    "five_fields_any_shape": 0.9833,
+    "truncated": 0,
+    "rouge_l": 0.2906,
+    "rouge_l_ci95": [
+      0.2769,
+      0.3036
+    ],
+    "rouge_l_valid_only": 0.2955,
+    "rouge_l_content": 0.296,
+    "rouge_l_content_ci95": [
+      0.2851,
+      0.3077
+    ],
+    "unsupported_facts_per_note": 0.25,
+    "notes_with_unsupported_facts": 0.1917,
+    "unheard_denials_per_note": 0.7083,
+    "notes_with_unheard_denials": 0.5417,
+    "drug_recall": 0.8147,
+    "median_words": 228.5,
+    "rouge_l_by_field": {
+      "chief_complaint": {
+        "rouge_l": 0.6694,
+        "references": 120
+      },
+      "history": {
+        "rouge_l": 0.2666,
+        "references": 120
+      },
+      "medications": {
+        "rouge_l": 0.3234,
+        "references": 99
+      },
+      "assessment": {
+        "rouge_l": 0.3104,
+        "references": 118
+      },
+      "plan": {
+        "rouge_l": 0.2796,
+        "references": 120
+      }
+    },
+    "by_split": {
+      "test1": {
+        "examples": 40,
+        "strict_json": 0.975,
+        "rouge_l": 0.286,
+        "unsupported_facts_per_note": 0.15
+      },
+      "test2": {
+        "examples": 40,
+        "strict_json": 1.0,
+        "rouge_l": 0.3066,
+        "unsupported_facts_per_note": 0.275
+      },
+      "test3": {
+        "examples": 40,
+        "strict_json": 0.975,
+        "rouge_l": 0.2792,
+        "unsupported_facts_per_note": 0.325
+      }
+    },
+    "by_subset": {
+      "aci": {
+        "examples": 66,
+        "strict_json": 0.9848,
+        "rouge_l": 0.2722,
+        "unsupported_facts_per_note": 0.197
+      },
+      "virtassist": {
+        "examples": 30,
+        "strict_json": 1.0,
+        "rouge_l": 0.3465,
+        "unsupported_facts_per_note": 0.2667
+      },
+      "virtscribe": {
+        "examples": 24,
+        "strict_json": 0.9583,
+        "rouge_l": 0.2713,
+        "unsupported_facts_per_note": 0.375
+      }
+    },
+    "rouge_l_change_vs_base": {
+      "mean": 0.2906,
+      "ci95": [
+        0.2769,
+        0.3036
+      ]
+    },
+    "rouge_l_content_change_vs_base": {
+      "mean": 0.1137,
+      "ci95": [
+        0.0994,
+        0.128
+      ]
+    },
+    "unsupported_facts_change_vs_base": {
+      "mean": 0.1083,
+      "ci95": [
+        -0.0083,
+        0.2333
+      ]
+    }
+  },
+  "gguf_guard": {
+    "examples": 120,
+    "strict_json": 0.9833,
+    "strict_json_ci95": [
+      0.9583,
+      1.0
+    ],
+    "five_fields_any_shape": 0.9833,
+    "truncated": 0,
+    "rouge_l": 0.2907,
+    "rouge_l_ci95": [
+      0.2769,
+      0.3038
+    ],
+    "rouge_l_valid_only": 0.2957,
+    "rouge_l_content": 0.2962,
+    "rouge_l_content_ci95": [
+      0.2852,
+      0.3078
+    ],
+    "unsupported_facts_per_note": 0.25,
+    "notes_with_unsupported_facts": 0.1917,
+    "unheard_denials_per_note": 0.5833,
+    "notes_with_unheard_denials": 0.4833,
+    "drug_recall": 0.8147,
+    "median_words": 228.0,
+    "rouge_l_by_field": {
+      "chief_complaint": {
+        "rouge_l": 0.6694,
+        "references": 120
+      },
+      "history": {
+        "rouge_l": 0.2666,
+        "references": 120
+      },
+      "medications": {
+        "rouge_l": 0.3234,
+        "references": 99
+      },
+      "assessment": {
+        "rouge_l": 0.3104,
+        "references": 118
+      },
+      "plan": {
+        "rouge_l": 0.2796,
+        "references": 120
+      }
+    },
+    "notes_changed_by_guard": 0.1417,
+    "denied_items_removed": 29,
+    "by_split": {
+      "test1": {
+        "examples": 40,
+        "strict_json": 0.975,
+        "rouge_l": 0.2863,
+        "unsupported_facts_per_note": 0.15
+      },
+      "test2": {
+        "examples": 40,
+        "strict_json": 1.0,
+        "rouge_l": 0.3065,
+        "unsupported_facts_per_note": 0.275
+      },
+      "test3": {
+        "examples": 40,
+        "strict_json": 0.975,
+        "rouge_l": 0.2794,
+        "unsupported_facts_per_note": 0.325
+      }
+    },
+    "by_subset": {
+      "aci": {
+        "examples": 66,
+        "strict_json": 0.9848,
+        "rouge_l": 0.2723,
+        "unsupported_facts_per_note": 0.197
+      },
+      "virtassist": {
+        "examples": 30,
+        "strict_json": 1.0,
+        "rouge_l": 0.3466,
+        "unsupported_facts_per_note": 0.2667
+      },
+      "virtscribe": {
+        "examples": 24,
+        "strict_json": 0.9583,
+        "rouge_l": 0.2715,
+        "unsupported_facts_per_note": 0.375
+      }
+    },
+    "rouge_l_change_vs_base": {
+      "mean": 0.2907,
+      "ci95": [
+        0.2769,
+        0.3038
+      ]
+    },
+    "rouge_l_content_change_vs_base": {
+      "mean": 0.1138,
+      "ci95": [
+        0.0995,
+        0.1282
+      ]
+    },
+    "unsupported_facts_change_vs_base": {
+      "mean": 0.1083,
+      "ci95": [
+        -0.0083,
+        0.2333
+      ]
+    }
+  }
+}

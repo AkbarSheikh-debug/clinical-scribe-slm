@@ -22,3 +22,4 @@ unsloth_compiled_cache/
 .vscode/
 .idea/
 *.log
+results/ablation/*/pairs.jsonl

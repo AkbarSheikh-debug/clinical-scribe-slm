@@ -19,7 +19,7 @@ for group in ("train", "valid", "test"):
         excluded = [r["sample_id"] for r in rows if "ambiguous_assessment_plan" in r["flags"]]
         rows = [r for r in rows if r["sample_id"] not in excluded]
     for row in rows:
-        assert validate_strict(to_json(row["note"])) and validate_strict(to_json(row["grounded_note"]))
+        assert all(validate_strict(to_json(row[k])) for k in ("note", "grounded_note", "nolists_note"))
     write_jsonl(f"{cfg['paths']['data']}/{group}.jsonl", rows)
 
     report[group] = {

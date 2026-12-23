@@ -1,0 +1,35 @@
+# Ablation study: each variant changes one thing against the baseline (configs/config.yaml, grounded targets).
+# Everything is judged on the 20 validation encounters. The test split is not used here.
+#
+# Selection rule, written before the runs:
+#   1. Screen every variant with seed 42.
+#   2. Repeat the baseline and the three best variants with seeds 43 and 44.
+#   3. A variant is eligible if its mean strict JSON is at least 0.95 and it has at most 0.15 more
+#      unsupported facts per note than the baseline.
+#   4. It replaces the baseline if its mean ROUGE-L is at least 0.01 higher, or if it cuts notes with an
+#      unheard denial by at least 20 points while losing at most 0.02 ROUGE-L.
+#   5. A model larger than 1.5B must gain at least 0.02 ROUGE-L, because it has to run on a small device.
+variants:
+  baseline:      {targets: grounded}
+  raw_targets:   {targets: raw}
+  no_denial_lists: {targets: nolists}
+  strict_prompt: {targets: grounded, set: [prompt=strict_denials]}
+  rank4:         {targets: grounded, set: [lora.r=4, lora.alpha=8]}
+  rank16:        {targets: grounded, set: [lora.r=16, lora.alpha=32]}
+  rank32:        {targets: grounded, set: [lora.r=32, lora.alpha=64]}
+  lr1e-4:        {targets: grounded, set: [training.learning_rate=1.0e-4]}
+  lr5e-4:        {targets: grounded, set: [training.learning_rate=5.0e-4]}
+  epochs10:      {targets: grounded, set: [training.epochs=10]}
+  half_data:     {targets: grounded, set: [training.train_fraction=0.5]}
+  qwen3_4b:      {targets: grounded, set: [model.name=unsloth/Qwen3-4B-unsloth-bnb-4bit, inference.batch_size=4]}
+  # Added after reading published work, before any of these three had been run:
+  # ACI-Bench authors found section-by-section generation better than whole-note generation, and
+  # MTS-Dialog (named in the assignment) pairs short conversations with single sections.
+  sections:      {targets: grounded, set: [mode=sections]}
+  sections_mts:  {targets: grounded, set: [mode=sections, training.mts=true]}
+  full_mts:      {targets: grounded, set: [training.mts=true, training.aci_repeat=5]}
+  # Added after screening seed 42: combinations of the changes that helped on validation.
+  combined:      {targets: nolists, set: [prompt=strict_denials, training.epochs=10]}
+  sections_combined: {targets: nolists, set: [mode=sections, training.mts=true]}
+  # Added after all screening runs: the larger model together with the recipe that cut denials.
+  qwen3_combined: {targets: nolists, set: [model.name=unsloth/Qwen3-4B-unsloth-bnb-4bit, mode=sections, training.mts=true, inference.batch_size=4]}

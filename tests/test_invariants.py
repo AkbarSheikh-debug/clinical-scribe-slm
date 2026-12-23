@@ -4,10 +4,11 @@ import json
 
 import pytest
 
-from scribe.grounding import ground_note, spoken_numbers, unheard_denials, unsupported_facts
+from scribe.grounding import ground_note, guard, spoken_numbers, unheard_denials, unsupported_facts
 from scribe.parser import parse_note, sentences
 from scribe.prompts import SYSTEM_PROMPT, build_messages
 from scribe.schema import FIELDS, MISSING, parse_lenient, to_json, validate_strict
+from scribe.sections import merge_sections
 
 GOOD = {"chief_complaint": "Cough.", "history": "Two days.", "medications": MISSING,
         "assessment": "Cold.", "plan": "Rest."}
@@ -93,6 +94,16 @@ def test_denials_are_flagged_only_when_the_symptom_never_came_up():
     assert unheard_denials("Denies fever and rash.", dialogue)[0]["value"] == "fever, rash"
 
 
+def test_guard_removes_unheard_denials_keeps_lay_wording_and_reports_doses():
+    note = dict.fromkeys(FIELDS, "Not mentioned.")
+    note["history"] = "She denies fever, chills, or dyspnea. Denies headache. He denies a fall but admits pain."
+    note["plan"] = "Start metformin 500 mg."
+    cleaned, removed, warnings = guard(note, "[doctor] any fever or trouble breathing [patient] no , just metformin")
+    assert cleaned["history"] == "She denies fever or dyspnea. He denies a fall but admits pain."
+    assert [r["value"] for r in removed] == ["chills", "headache"]
+    assert [(w["type"], w["value"]) for w in warnings] == [("number", "500")]
+
+
 def test_grounded_target_keeps_the_sentence_but_not_the_invented_identity():
     note = {**GOOD, "history": "Alan Mitchell is a 69-year-old male with a cough. Mr. Mitchell feels tired."}
     grounded, removed = ground_note(note, "[patient] i have a cough and feel tired")
@@ -104,3 +115,11 @@ def test_training_and_inference_share_the_same_prompt():
     train, infer = build_messages("hello", GOOD), build_messages("hello")
     assert train[:2] == infer and infer[0]["content"] == SYSTEM_PROMPT
     assert json.loads(train[2]["content"]) == GOOD
+
+
+def test_five_section_answers_merge_into_one_note_and_a_bad_one_stays_invalid():
+    parts = [{"output": json.dumps({f: GOOD[f]}), "output_tokens": 3, "truncated": False} for f in FIELDS]
+    merged = merge_sections(parts)
+    assert validate_strict(merged["output"]) == GOOD and merged["output_tokens"] == 15
+    broken = merge_sections(parts[:4] + [{"output": "{\"plan\": ", "output_tokens": 2, "truncated": True}])
+    assert validate_strict(broken["output"]) is None and broken["truncated"]

@@ -11,7 +11,7 @@ from huggingface_hub import HfApi
 from scribe.utils import ROOT, load_config, read_json
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--repo", default="qwen2.5-1.5b-clinical-scribe-lora", help="name, or user/name")
+parser.add_argument("--repo", default="qwen3-4b-clinical-scribe-lora", help="name, or user/name")
 parser.add_argument("--dry-run", action="store_true", help="write the model card but upload nothing")
 args = parser.parse_args()
 
@@ -32,15 +32,15 @@ pipeline_tag: text-generation
 tags: [lora, qlora, unsloth, clinical-notes, summarization]
 ---
 
-# Clinical scribe LoRA for Qwen2.5-1.5B-Instruct
+# Clinical scribe LoRA for Qwen3-4B
 
 Turns a doctor-patient conversation into a JSON note with `chief_complaint`, `history`,
-`medications`, `assessment` and `plan`.
+`medications`, `assessment` and `plan`. It writes **one field per request**; merge the five answers.
 Code, evaluation and error analysis: https://github.com/AkbarSheikh-debug/clinical-scribe-slm
 
-**Not for clinical use.** It was trained on {training['train_rows']} synthetic or role-played encounters. It invents
-facts, including drug doses, and {tuned['notes_with_unheard_denials']:.0%} of its test notes contain a "denies ..." statement about
-something that does not appear in the conversation.
+**Not for clinical use.** It was trained on {training['train_rows']} single-section examples from ACI-Bench and MTS-Dialog. It invents
+facts, including drug names and doses, and {tuned['notes_with_unheard_denials']:.0%} of its test notes are flagged for a "denies ..." statement
+about something the rule checker cannot find in the conversation.
 
 ## Results on {tuned['examples']} held-out ACI-Bench encounters
 
@@ -48,8 +48,7 @@ something that does not appear in the conversation.
 |---|---|---|
 | Valid JSON, exactly five string fields | {base['strict_json']:.1%} | {tuned['strict_json']:.1%} |
 | ROUGE-L F1 (invalid output scores 0) | {base['rouge_l']:.3f} | {tuned['rouge_l']:.3f} |
-| All five fields, any JSON shape | {base['five_fields_any_shape']:.1%} | {tuned['five_fields_any_shape']:.1%} |
-| ROUGE-L F1 (content, any format) | {base['rouge_l_content']:.3f} | {tuned['rouge_l_content']:.3f} |
+| Unsupported facts per note | {base['unsupported_facts_per_note']:.2f} | {tuned['unsupported_facts_per_note']:.2f} |
 
 ## Training
 
@@ -60,13 +59,14 @@ effective batch size {training['effective_batch_size']}, {training['training_sec
 
 ## Use
 
-Use the system prompt from `scribe/prompts.py` in the repository, greedy decoding, and a repetition penalty of
+Use `SECTION_SYSTEM_PROMPT` and `build_messages` from `scribe/prompts.py`, with reasoning mode off in the repository, greedy decoding, and a repetition penalty of
 {cfg['inference']['repeat_penalty']} over the last {cfg['inference']['repeat_last_n']} tokens. Without the penalty the model often repeats itself.
 
 ## Data and licence
 
-[ACI-Bench](https://www.nature.com/articles/s41597-023-02487-3) (Yim et al., 2023), CC BY 4.0. The
-five-field targets were derived from its reference notes with rules; they are not clinician labels.
+[ACI-Bench](https://www.nature.com/articles/s41597-023-02487-3) (Yim et al., 2023) and
+[MTS-Dialog](https://github.com/abachaa/MTS-Dialog) (Ben Abacha et al., 2023), both CC BY 4.0. The
+five-field targets were derived from the reference notes with rules; they are not clinician labels.
 """
 (adapter / "README.md").write_text(card, encoding="utf-8")
 print(card)

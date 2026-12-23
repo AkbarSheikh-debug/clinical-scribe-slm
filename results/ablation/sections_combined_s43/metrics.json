@@ -1,0 +1,19 @@
+{
+  "variant": "sections_combined",
+  "seed": 43,
+  "targets": "nolists",
+  "overrides": [
+    "mode=sections",
+    "training.mts=true"
+  ],
+  "strict_json": 1.0,
+  "rouge_l": 0.2968,
+  "rouge_l_content": 0.2968,
+  "unsupported_facts_per_note": 0.1,
+  "notes_with_unheard_denials": 0.15,
+  "drug_recall": 0.8043,
+  "median_words": 210.5,
+  "best_epoch": 2,
+  "training_seconds": 1588.7,
+  "peak_vram_reserved_gib": 16.44
+}

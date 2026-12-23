@@ -1,0 +1,19 @@
+{
+  "base_model": "unsloth/Qwen3-4B-unsloth-bnb-4bit",
+  "start_adapter": "qwen3_combined_s42",
+  "method": "DPO",
+  "pairs": 46,
+  "sampled_notes": 1320,
+  "preference": {
+    "samples": 4,
+    "temperature": 0.8,
+    "beta": 0.1,
+    "learning_rate": 5e-05,
+    "epochs": 1
+  },
+  "best_epoch": 1,
+  "training_seconds": 72.5,
+  "first_loss": 0.6931471824645996,
+  "last_loss": 0.5584325194358826,
+  "peak_vram_reserved_gib": 10.38
+}

@@ -1,1138 +1,7 @@
 {
-  "model": "grounded",
-  "notes_flagged": 83,
+  "model": "nolists",
+  "notes_flagged": 39,
   "candidates": [
-    {
-      "sample_id": "aci::D2N118",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hematuria",
-          "sentence": "She denies current hematuria or pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "fever, chills, fatigue, weight, weight",
-          "sentence": "Constitutional: Denies fever, chills, fatigue, weight loss, or weight gain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "nausea, vomiting, diarrhea, constipation, dyspepsia",
-          "sentence": "Gastrointestinal: Denies nausea, vomiting, diarrhea, constipation, dyspepsia, and abdominal pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "lower, extremity",
-          "sentence": "Musculoskeletal: Denies lower extremity pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "headache",
-          "sentence": "Neurological: Denies headache."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "frequency, urgency, incontinence, retention",
-          "sentence": "Genitourinary: Denies urinary frequency, urgency, incontinence, or retention."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "shortness, breath",
-          "sentence": "Respiratory: Denies shortness of breath."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "rash",
-          "sentence": "Skin: Denies rash."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "fever, chills, fatigue, weight, weight",
-          "sentence": "Constitutional: Denies fever, chills, fatigue, weight loss, or weight gain."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "nausea, vomiting, diarrhea, constipation, dyspepsia",
-          "sentence": "Gastrointestinal: Denies nausea, vomiting, diarrhea, constipation, dyspepsia, and abdominal pain."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "lower, extremity",
-          "sentence": "Musculoskeletal: Denies lower extremity pain."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "headache",
-          "sentence": "Neurological: Denies headache."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "frequency, urgency, incontinence, retention",
-          "sentence": "Genitourinary: Denies urinary frequency, urgency, incontinence, or retention."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "shortness, breath",
-          "sentence": "Respiratory: Denies shortness of breath."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "rash",
-          "sentence": "Skin: Denies rash."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N106",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "heavily",
-          "sentence": "He denies any symptoms while drinking heavily."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "rashes",
-          "sentence": "Skin: Denies known rashes."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal",
-          "sentence": "Gastrointestinal: Denies abdominal pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "urinary, frequency",
-          "sentence": "Genitourinary: Denies urinary frequency."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "joint",
-          "sentence": "Musculoskeletal: Denies joint pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dizziness",
-          "sentence": "Neurological: Denies dizziness."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "vision",
-          "sentence": "Ocular: Denies vision changes."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "jaundice",
-          "sentence": "Hepatic: Denies jaundice."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "anuria",
-          "sentence": "Renal: Denies anuria."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hyperhidrosis",
-          "sentence": "Endocrine: Denies hyperhidrosis."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "eczema",
-          "sentence": "Dermatologic: Denies eczema."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hernia",
-          "sentence": "Surgical: Denies hernia."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "smoking",
-          "sentence": "Smoking: Denies smoking."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "alcohol",
-          "sentence": "Alcohol: Denies alcohol."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtscribe::D2N101",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "fever, chills, fatigue, malaise, appetite",
-          "sentence": "Constitutional: Denies fever, chills, weight loss, night sweats, fatigue, malaise, and appetite change."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dysuria",
-          "sentence": "Genitourinary: Denies dysuria."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hematuria",
-          "sentence": "Hematologic: Denies hematuria."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "cough, chest, tightness, shortness, breath, wheezing",
-          "sentence": "Respiratory: Denies productive cough, chest tightness, shortness of breath, and wheezing."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hypertension",
-          "sentence": "Cardiovascular: Denies hypertension."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hyperhidrosis",
-          "sentence": "Endocrine: Denies hyperhidrosis."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dysuria",
-          "sentence": "Genitourinary: Denies dysuria."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "jaundice",
-          "sentence": "Hepatic: Denies jaundice."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "anorexia",
-          "sentence": "Nephrologic: Denies anorexia."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "polydipsia",
-          "sentence": "Renal: Denies polydipsia."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "diplopia",
-          "sentence": "Ophthalmic: Denies diplopia."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "oral, ulcers",
-          "sentence": "Oral mucosa: Denies oral ulcers."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "depression",
-          "sentence": "Psychiatric: Denies depression."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N177",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "500",
-          "sentence": "He continues to take metformin 500 mg twice daily."
-        },
-        {
-          "field": "medications",
-          "type": "number",
-          "value": "500",
-          "sentence": "He continues to take metformin 500 mg twice daily."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "500",
-          "sentence": "He continues to take metformin 500 mg twice daily."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal, hematuria",
-          "sentence": "The patient denies chest pain, shortness of breath, abdominal pain, or hematuria."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal, hematuria",
-          "sentence": "Cardiovascular: Denies chest pain, shortness of breath, abdominal pain, or hematuria."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hematochezia",
-          "sentence": "Gastrointestinal: Denies hematochezia."
-        },
-        {
-          "field": "medications",
-          "type": "denial",
-          "value": "abdominal, hematuria",
-          "sentence": "The patient denies chest pain, shortness of breath, abdominal pain, or hematuria."
-        },
-        {
-          "field": "medications",
-          "type": "denial",
-          "value": "abdominal, hematuria",
-          "sentence": "Cardiovascular: Denies chest pain, shortness of breath, abdominal pain, or hematuria."
-        },
-        {
-          "field": "medications",
-          "type": "denial",
-          "value": "hematochezia",
-          "sentence": "Gastrointestinal: Denies hematochezia."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "abdominal, hematuria",
-          "sentence": "The patient denies chest pain, shortness of breath, abdominal pain, or hematuria."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "abdominal, hematuria",
-          "sentence": "Cardiovascular: Denies chest pain, shortness of breath, abdominal pain, or hematuria."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "hematochezia",
-          "sentence": "Gastrointestinal: Denies hematochezia."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N117",
-      "flags": [
-        {
-          "field": "history",
-          "type": "side",
-          "value": "left",
-          "sentence": "He states that the pain radiates down to his left shoulder."
-        },
-        {
-          "field": "history",
-          "type": "drug",
-          "value": "insulin",
-          "sentence": "He is compliant with insulin glargine once daily and albuterol as needed for asthma."
-        },
-        {
-          "field": "history",
-          "type": "number",
-          "value": "7.8",
-          "sentence": "He had an A1c level of 7.8%, CBC results were normal, and chem-12 results were within normal limits."
-        },
-        {
-          "field": "medications",
-          "type": "drug",
-          "value": "insulin",
-          "sentence": "He is compliant with insulin glargine once daily and albuterol as needed for asthma."
-        },
-        {
-          "field": "medications",
-          "type": "number",
-          "value": "7.8",
-          "sentence": "He had an A1c level of 7.8%, CBC results were normal, and chem-12 results were within normal limits."
-        },
-        {
-          "field": "assessment",
-          "type": "side",
-          "value": "left",
-          "sentence": "He reports that the pain radiates down to his left shoulder."
-        },
-        {
-          "field": "assessment",
-          "type": "drug",
-          "value": "insulin",
-          "sentence": "He is compliant with insulin glargine once daily and albuterol as needed for asthma."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "7.8",
-          "sentence": "He had an A1c level of 7.8%, CBC results were normal, and chem-12 results were within normal limits."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "popping, sensation",
-          "sentence": "He denies any trauma or popping sensation."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "popping, sensation",
-          "sentence": "He denies any trauma or popping sensation."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N122",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "750",
-          "sentence": "Current medication therapy: Methotrexate 750 mg weekly."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dyspnea",
-          "sentence": "Respiratory: Denies dyspnea."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hematuria",
-          "sentence": "Genitourinary: Denies hematuria."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal",
-          "sentence": "Gastrointestinal: Denies abdominal pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "anemia",
-          "sentence": "Hematologic: Denies anemia."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dizziness",
-          "sentence": "Neurological: Denies dizziness."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "back",
-          "sentence": "Musculoskeletal: Denies back pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "pruritus",
-          "sentence": "Skin: Denies pruritus."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hyperhidrosis",
-          "sentence": "Endocrine: Denies hyperhidrosis."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "urinary, frequency",
-          "sentence": "Genitourinary: Denies urinary frequency."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N174",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dizziness",
-          "sentence": "Neurological: Denies dizziness."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "jaundice",
-          "sentence": "Hepatic: Denies jaundice."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "anuria",
-          "sentence": "Renal: Denies anuria."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hyperhidrosis",
-          "sentence": "Endocrine: Denies hyperhidrosis."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "rashes",
-          "sentence": "Dermatologic: Denies rashes."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dizziness",
-          "sentence": "Neurological: Denies dizziness."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "jaundice",
-          "sentence": "Hepatic: Denies jaundice."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "anuria",
-          "sentence": "Renal: Denies anuria."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hyperhidrosis",
-          "sentence": "Endocrine: Denies hyperhidrosis."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "rashes",
-          "sentence": "Dermatologic: Denies rashes."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N161",
-      "flags": [
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "208",
-          "sentence": "His blood pressure was elevated at 208/72 mm Hg, which prompted hospitalization for treatment of CHF."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dyspnea",
-          "sentence": "Cardiovascular: Denies dyspnea or edema."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dyspnea",
-          "sentence": "Respiratory: Denies dyspnea or edema."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "constipation",
-          "sentence": "Gastrointestinal: Denies constipation."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "urinary, frequency",
-          "sentence": "Genitourinary: Denies urinary frequency."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "fever",
-          "sentence": "Constitutional: Denies fever."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "productive, cough",
-          "sentence": "Respiratory: Denies productive cough."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal",
-          "sentence": "Gastrointestinal: Denies abdominal pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "urinary, frequency",
-          "sentence": "Genitourinary: Denies urinary frequency."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N196",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "40",
-          "sentence": "His hyperlipidemia is well-controlled on atorvastatin 40 mg daily."
-        },
-        {
-          "field": "medications",
-          "type": "number",
-          "value": "40",
-          "sentence": "His hyperlipidemia is well-controlled on atorvastatin 40 mg daily."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "40",
-          "sentence": "His hyperlipidemia is well-controlled on atorvastatin 40 mg daily."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "40",
-          "sentence": "Hyperlipidemia: Atorvastatin 40 mg daily Osteoarthritis: Continue to stay active as best he can do not overdo it but walking and getting out golfing when he can that's great."
-        },
-        {
-          "field": "plan",
-          "type": "number",
-          "value": "40",
-          "sentence": "Hyperlipidemia: Continue to keep him on atorvastatin 40 mg daily."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "passing",
-          "sentence": "He denies passing out or anything sustained."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "alcohol",
-          "sentence": "He denies any history of alcohol use."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "passing",
-          "sentence": "He denies passing out or anything sustained."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtscribe::D2N105",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "5",
-          "sentence": "The patient states that she is taking medication for these symptoms including simvastatin 20 mg daily, Meclizine 1 tablet q6h, and oxycodone 5 mg every 4 hours."
-        },
-        {
-          "field": "history",
-          "type": "drug",
-          "value": "oxycodone",
-          "sentence": "The patient states that she is taking medication for these symptoms including simvastatin 20 mg daily, Meclizine 1 tablet q6h, and oxycodone 5 mg every 4 hours."
-        },
-        {
-          "field": "history",
-          "type": "number",
-          "value": "125",
-          "sentence": "Hypothyroidism: Patient is currently taking levothyroxine 125 mcg daily."
-        },
-        {
-          "field": "medications",
-          "type": "number",
-          "value": "5",
-          "sentence": "She is currently taking simvastatin 20 mg daily, Meclizine 1 tablet q6h, and oxycodone 5 mg every 4 hours."
-        },
-        {
-          "field": "medications",
-          "type": "drug",
-          "value": "oxycodone",
-          "sentence": "She is currently taking simvastatin 20 mg daily, Meclizine 1 tablet q6h, and oxycodone 5 mg every 4 hours."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "lower, extremity, weakness",
-          "sentence": "Musculoskeletal: Denies lower extremity weakness."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dyspnea",
-          "sentence": "Respiratory: Denies dyspnea."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "urinary",
-          "sentence": "Genitourinary: Denies urinary frequency."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N113",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "does, state",
-          "sentence": "She denies any history of IV drug use, but she does state that she used to party a lot and even use IV drugs years ago."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "fever, chills",
-          "sentence": "Denies fever or chills."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dyspnea",
-          "sentence": "Respiratory: Denies dyspnea, wheezing, rales, or rhonchi."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "chest",
-          "sentence": "Cardiovascular: Denies chest pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hematuria",
-          "sentence": "Genitourinary: Denies hematuria."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dizziness",
-          "sentence": "Neurological: Denies dizziness."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "pruritus",
-          "sentence": "Skin: Denies pruritus."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N172",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "suicidal, ideation, thoughts",
-          "sentence": "He denies any suicidal ideation or thoughts."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "appetite",
-          "sentence": "He denies any changes in appetite."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "wanting, himself, anyone",
-          "sentence": "He denies feelings of wanting to hurt himself or anyone else."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "appetite",
-          "sentence": "He denies any changes in appetite."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "wants, himself, anyone",
-          "sentence": "He denies feeling that he wants to hurt himself or anyone else."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "suicidal, ideation, thoughts",
-          "sentence": "He denies any suicidal ideation or thoughts."
-        },
-        {
-          "field": "medications",
-          "type": "denial",
-          "value": "suicidal, ideation, thoughts",
-          "sentence": "He denies any suicidal ideation or thoughts."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtscribe::D2N178",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "82",
-          "sentence": "The patient is female, age 82, who presents for follow up."
-        },
-        {
-          "field": "history",
-          "type": "number",
-          "value": "500",
-          "sentence": "She is currently taking metformin 500 mg once daily."
-        },
-        {
-          "field": "medications",
-          "type": "number",
-          "value": "82",
-          "sentence": "She is female, age 82, who presents for follow up."
-        },
-        {
-          "field": "medications",
-          "type": "number",
-          "value": "500",
-          "sentence": "She is currently taking metformin 500 mg once daily."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "82",
-          "sentence": "The patient is female, age 82, who presents for follow up."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "500",
-          "sentence": "Her current medications include metformin 500 mg once daily, lisinopril with hydrochlorothiazide 20/25 mg once daily, and atorvastatin 10 mg once daily."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "500",
-          "sentence": "Regarding diabetes, we will continue her combination of medications including metformin 500 mg once daily."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N109",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "trauma",
-          "sentence": "She denies any history of trauma to her left ankle."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "open, wounds",
-          "sentence": "She denies any bleeding or open wounds."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "numbness, tingling, extremities",
-          "sentence": "She denies any numbness or tingling in her lower extremities."
-        },
-        {
-          "field": "medications",
-          "type": "denial",
-          "value": "trauma",
-          "sentence": "She denies any history of trauma to her left ankle."
-        },
-        {
-          "field": "medications",
-          "type": "denial",
-          "value": "open, wounds",
-          "sentence": "She denies any bleeding or open wounds."
-        },
-        {
-          "field": "medications",
-          "type": "denial",
-          "value": "numbness, tingling, extremities",
-          "sentence": "She denies any numbness or tingling in her lower extremities."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N190",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "5",
-          "sentence": "The patient rates her strength level as 3/5."
-        },
-        {
-          "field": "plan",
-          "type": "drug",
-          "value": "acetaminophen",
-          "sentence": "If this doesn't provide adequate pain control, we can try adding acetaminophen 3 times daily."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "prior, onset",
-          "sentence": "She denies any history of knee injury prior to onset of current symptoms."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "onset",
-          "sentence": "The patient denies any problems with her right knee before onset of current symptoms."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "issues",
-          "sentence": "The patient denies any issues with her left knee."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "weakness",
-          "sentence": "The patient denies any weakness."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N112",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "trauma",
-          "sentence": "He denies any significant trauma or fracture."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "chest",
-          "sentence": "Cardiovascular: Denies chest pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "thyroid, dysfunction",
-          "sentence": "Endocrine: Denies thyroid dysfunction."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "constipation",
-          "sentence": "Gastrointestinal: Denies constipation."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "urinary, frequency",
-          "sentence": "Genitourinary: Denies urinary frequency."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N123",
-      "flags": [
-        {
-          "field": "medications",
-          "type": "number",
-          "value": "10",
-          "sentence": "He also takes Norvasc 10 mg once daily."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "10",
-          "sentence": "He continues to take Norvasc 10 mg once daily."
-        },
-        {
-          "field": "plan",
-          "type": "number",
-          "value": "10",
-          "sentence": "Continue with Norvasc 10 mg once daily."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hemoptysis",
-          "sentence": "He denies chest pain, shortness of breath, hemoptysis, or weight loss."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dyspnea, hemoptysis",
-          "sentence": "Cardiovascular: Denies chest pain, dyspnea, hemoptysis, or weight loss."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N149",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "10",
-          "sentence": "His current medications include metformin 500 mg twice daily, Norvasc 10 mg once daily, and Dexcom CGM."
-        },
-        {
-          "field": "medications",
-          "type": "number",
-          "value": "10",
-          "sentence": "He is a diabetic patient on metformin 500 mg twice daily, Norvasc 10 mg once daily, and Dexcom CGM."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "10",
-          "sentence": "His current medications include metformin 500 mg twice daily, Norvasc 10 mg once daily, and Dexcom CGM."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "report, hemoptysis",
-          "sentence": "He denies coughing up blood but does report hemoptysis."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "report, hemoptysis",
-          "sentence": "He denies coughing up blood but does report hemoptysis."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtscribe::D2N100",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "asthma",
-          "sentence": "Respiratory: Denies history of asthma."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "bowel, syndrome",
-          "sentence": "Gastrointestinal: Denies history of irritable bowel syndrome."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "urinary, tract, infections",
-          "sentence": "Genitourinary: Denies history of urinary tract infections."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "gout",
-          "sentence": "Musculoskeletal: Denies history of gout."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "seizures",
-          "sentence": "Neurological: Denies history of seizures."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtscribe::D2N142",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "smoking, mental, health",
-          "sentence": "She denies smoking, substance abuse, or any history of mental health issues."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal",
-          "sentence": "Gastrointestinal: Denies abdominal pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "urinary, frequency",
-          "sentence": "Genitourinary: Denies urinary frequency."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "confusion",
-          "sentence": "Neurological: Denies dizziness, headache, or confusion."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "joint",
-          "sentence": "Musculoskeletal: Denies joint pain."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N160",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "79",
-          "sentence": "He was last seen today as he noticed his blood pressure was elevated at 150/79 mm Hg."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "79",
-          "sentence": "His recent blood pressure reading was 150/79 mm Hg."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal",
-          "sentence": "He denies chest pain or abdominal pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal",
-          "sentence": "Denies any chest pain or abdominal pain."
-        }
-      ]
-    },
     {
       "sample_id": "aci::D2N192",
       "flags": [
@@ -1140,227 +9,54 @@
           "field": "history",
           "type": "number",
           "value": "120",
-          "sentence": "Her upper number is typically around 120-130 mm Hg and her lower number is typically around 70-80 mm Hg."
+          "sentence": "Her blood pressure has been well-controlled, typically ranging from 120-130/70-75 mmHg."
         },
         {
           "field": "history",
           "type": "number",
           "value": "130",
-          "sentence": "Her upper number is typically around 120-130 mm Hg and her lower number is typically around 70-80 mm Hg."
+          "sentence": "Her blood pressure has been well-controlled, typically ranging from 120-130/70-75 mmHg."
         },
         {
           "field": "history",
           "type": "number",
           "value": "70",
-          "sentence": "Her upper number is typically around 120-130 mm Hg and her lower number is typically around 70-80 mm Hg."
+          "sentence": "Her blood pressure has been well-controlled, typically ranging from 120-130/70-75 mmHg."
         },
         {
           "field": "history",
           "type": "number",
-          "value": "80",
-          "sentence": "Her upper number is typically around 120-130 mm Hg and her lower number is typically around 70-80 mm Hg."
+          "value": "75",
+          "sentence": "Her blood pressure has been well-controlled, typically ranging from 120-130/70-75 mmHg."
+        },
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "habits",
+          "sentence": "She denies any change in bowel habits or blood in her stool."
         }
       ]
     },
     {
-      "sample_id": "aci::D2N199",
+      "sample_id": "aci::D2N186",
       "flags": [
         {
-          "field": "assessment",
+          "field": "plan",
           "type": "number",
-          "value": "2019",
-          "sentence": "His last lipid panel was performed in January 2019."
+          "value": "7.5",
+          "sentence": "I prescribed Meloxicam 7.5 mg once daily instead of the ibuprofen 800 mg daily."
         },
         {
           "field": "plan",
           "type": "number",
-          "value": "666",
-          "sentence": "I advised him to continue using guaifenesin 666 mg twice daily to help clear his phlegm."
+          "value": "12",
+          "sentence": "I also prescribed Demerol 12 mg qid."
         },
         {
           "field": "history",
           "type": "denial",
-          "value": "glucose, levels",
-          "sentence": "He denies taking his blood glucose levels regularly."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "home",
-          "sentence": "He denies checking his blood pressure at home."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtscribe::D2N104",
-      "flags": [
-        {
-          "field": "medications",
-          "type": "number",
-          "value": "14",
-          "sentence": "Methotrexate 14 mg weekly."
-        },
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "14",
-          "sentence": "Her current medications, methotrexate 14 mg weekly, have been effective."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "taking, additional",
-          "sentence": "She denies taking any additional prednisone at this time."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "scheduled",
-          "sentence": "The patient denies having an appointment scheduled for blood work."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtscribe::D2N138",
-      "flags": [
-        {
-          "field": "history",
-          "type": "drug",
-          "value": "epinephrine",
-          "sentence": "She carries an epinephrine auto-injector with her."
-        },
-        {
-          "field": "assessment",
-          "type": "drug",
-          "value": "epinephrine",
-          "sentence": "She carries an epinephrine auto-injector with her."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "needing",
-          "sentence": "She denies needing her inhaler less than before."
-        },
-        {
-          "field": "assessment",
-          "type": "denial",
-          "value": "needing",
-          "sentence": "She denies needing her inhaler less than before."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N148",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "numbness, however, report, intermittent, numbness",
-          "sentence": "He denies numbness or tingling in his right foot, however, he does report intermittent numbness and tingling in his feet since the injury."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "constipation",
-          "sentence": "Gastrointestinal: Denies constipation."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "urinary, frequency",
-          "sentence": "Genitourinary: Denies urinary frequency or urgency."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N157",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hypertension",
-          "sentence": "He denies any history of hypertension."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "smoking, cigarettes",
-          "sentence": "He denies smoking cigarettes."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "himself",
-          "sentence": "He denies thoughts of harming himself or others."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N158",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "150",
-          "sentence": "She was previously prescribed Zantac 150 mg twice daily to help with her acid reflux and pain."
-        },
-        {
-          "field": "medications",
-          "type": "number",
-          "value": "150",
-          "sentence": "She was previously prescribed Zantac 150 mg twice daily to help with her acid reflux and pain."
-        },
-        {
-          "field": "plan",
-          "type": "number",
-          "value": "150",
-          "sentence": "Prescription for Zantac 150 mg twice daily written today."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N189",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "undergoing, placement",
-          "sentence": "She denies experiencing any chest pain since undergoing stent placement."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "related",
-          "sentence": "She denies any issues with cost related to taking Brilinta."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "fever",
-          "sentence": "Constitutional: Denies fever."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N094",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "during, descent",
-          "sentence": "She denies having any other injuries during this descent."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "icing",
-          "sentence": "She denies icing or splinting her finger."
-        },
-        {
-          "field": "medications",
-          "type": "denial",
-          "value": "icing",
-          "sentence": "She denies icing or splinting her finger."
+          "value": "admit",
+          "sentence": "He denies any physical activities make it worse but does admit to bending over."
         }
       ]
     },
@@ -1370,445 +66,72 @@
         {
           "field": "history",
           "type": "denial",
-          "value": "previous",
-          "sentence": "The onset of her symptoms began approximately 3 months ago, but she denies any history of trauma or previous episodes of bursitis."
-        },
-        {
-          "field": "history",
-          "type": "denial",
           "value": "numbness",
-          "sentence": "She denies numbness or tingling in her hands."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "suicidal, ideation",
-          "sentence": "She denies suicidal ideation."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N137",
-      "flags": [
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "5",
-          "sentence": "I advised the patient that we need to increase her lisinopril dosage by 5 mg per day."
-        },
-        {
-          "field": "plan",
-          "type": "number",
-          "value": "5",
-          "sentence": "We discussed increasing her lisinopril dosage by 5 mg per day."
+          "sentence": "She denies any numbness or tingling in her hands."
         },
         {
           "field": "history",
           "type": "denial",
           "value": "herself",
-          "sentence": "She denies thoughts of hurting herself."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N176",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal",
-          "sentence": "The patient denies chest pain, shortness of breath, abdominal pain, nausea or vomiting."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "fever, chills, fatigue, night, sweats, weight",
-          "sentence": "Constitutional: Denies fever, chills, fatigue, night sweats, weight loss."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dyspnea",
-          "sentence": "Respiratory: Denies dyspnea."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtscribe::D2N141",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "located",
-          "sentence": "Mr. Watson denies headaches or pain where the shunt is located."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal",
-          "sentence": "He denies abdominal pain."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "onset, confusion",
-          "sentence": "The patient also denies any new onset of confusion, memory loss, hallucinations, or falls."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N107",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "taking, medication",
-          "sentence": "The patient denies taking any medication or ice."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "lower",
-          "sentence": "He denies any prior lower back pain."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N108",
-      "flags": [
-        {
-          "field": "history",
-          "type": "drug",
-          "value": "insulin",
-          "sentence": "The patient reports that he takes insulin as needed for diabetes."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "however, believes",
-          "sentence": "The patient denies trauma to his foot, however, he believes he may have gotten it from walking barefoot on the beach."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N111",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "working, however, occasionally",
-          "sentence": "The patient denies working out regularly, however, he does go to the trampoline park occasionally."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "icing, using",
-          "sentence": "He denies icing or using heat."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N121",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hearing",
-          "sentence": "He denies hearing anything pop when he landed."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "numbness",
-          "sentence": "He denies any numbness or tingling in his foot."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N146",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "chills",
-          "sentence": "Cardiovascular: Denies chills."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "dyspnea",
-          "sentence": "Respiratory: Denies dyspnea."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N147",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "numbness",
-          "sentence": "He denies numbness or tingling in his fingers."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hitting",
-          "sentence": "He denies hitting his head at the time of injury."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N156",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "visit, clinic",
-          "sentence": "She also denies exercise at all since her last visit with the clinic."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "issues",
-          "sentence": "She denies any issues with her diet."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N159",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "trauma",
-          "sentence": "She denies any history of trauma."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "disturbances, related",
-          "sentence": "The patient denies any sleep disturbances related to her current symptoms."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N186",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "taking, additional, medications",
-          "sentence": "He denies taking any additional medications."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "trying, medication",
-          "sentence": "He denies icing or trying pain medication."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N191",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "which, radiates",
-          "sentence": "Respiratory: Denies chest pain which radiates into the neck."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "such, objects",
-          "sentence": "Denies doing anything unusual yesterday such as lifting heavy objects."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N202",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "prior, period",
-          "sentence": "She denies taking anything prior to this time period."
-        },
-        {
-          "field": "medications",
-          "type": "denial",
-          "value": "prior, period",
-          "sentence": "She denies taking anything prior to this time period."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N206",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "hematuria, states",
-          "sentence": "He denies hematuria but states he did have an episode where the pain radiated to one of his testicles."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "himself",
-          "sentence": "He denies having passed stones by himself before."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N093",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "onset, dyspnea",
-          "sentence": "He denies acute onset of dyspnea at night."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "abdominal, diarrhea",
-          "sentence": "He denies any chest pain, fever, chills, cough, abdominal pain, or diarrhea."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N129",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "doses",
-          "sentence": "She denies any missed doses."
+          "sentence": "She denies any feelings of wanting to hurt herself or somebody else."
         },
         {
           "field": "assessment",
           "type": "denial",
-          "value": "smoking",
-          "sentence": "3. Denies smoking."
+          "value": "suicidal, ideation",
+          "sentence": "She still feels down and stressed but denies suicidal ideation."
         }
       ]
     },
     {
-      "sample_id": "virtassist::D2N132",
+      "sample_id": "virtscribe::D2N142",
+      "flags": [
+        {
+          "field": "history",
+          "type": "date",
+          "value": "on 04/16/2022",
+          "sentence": "At last visit on 04/16/2022, her blood pressure was 130/90 mmHg."
+        },
+        {
+          "field": "plan",
+          "type": "date",
+          "value": "on 05/17/2022",
+          "sentence": "She will receive her first dose on 05/17/2022."
+        },
+        {
+          "field": "plan",
+          "type": "date",
+          "value": "on 06/14/2022",
+          "sentence": "She can schedule a followup appointment on 06/14/2022 to check how she is doing."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N106",
       "flags": [
         {
           "field": "history",
           "type": "denial",
-          "value": "tingling",
-          "sentence": "She denies numbness or tingling down her legs."
+          "value": "except, heavily",
+          "sentence": "He denies nausea or vomiting except when he drinks heavily."
         },
         {
           "field": "history",
           "type": "denial",
-          "value": "difficulty, ambulating",
-          "sentence": "The patient states she walks but denies any difficulty ambulating."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N133",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "trauma",
-          "sentence": "She denies any history of trauma or injury."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "regarding, harm, harm",
-          "sentence": "She denies any concerns regarding self-harm or harm to others."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N168",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "190",
-          "sentence": "Her blood pressure was elevated at 190/130 mm Hg."
-        },
-        {
-          "field": "history",
-          "type": "number",
-          "value": "130",
-          "sentence": "Her blood pressure was elevated at 190/130 mm Hg."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtscribe::D2N139",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "another, episode",
-          "sentence": "The patient denies having another episode since then."
-        },
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "significant, past",
-          "sentence": "He denies any other significant past medical history."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N114",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "3",
-          "sentence": "The patient reports running 2-3 times per week."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N115",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "injuries",
-          "sentence": "He denies any history of sports injuries."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N116",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "foot",
-          "sentence": "The patient denies any history of foot pain."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N124",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "trauma, previous",
-          "sentence": "He denies any history of trauma or previous injuries."
+          "value": "recent",
+          "sentence": "He denies any recent travel."
         }
       ]
     },
     {
       "sample_id": "aci::D2N126",
       "flags": [
+        {
+          "field": "plan",
+          "type": "number",
+          "value": "3",
+          "sentence": "We will discuss treatment options when she returns in 2-3 days."
+        },
         {
           "field": "history",
           "type": "denial",
@@ -1818,112 +141,19 @@
       ]
     },
     {
-      "sample_id": "aci::D2N127",
+      "sample_id": "aci::D2N160",
       "flags": [
         {
-          "field": "plan",
+          "field": "history",
           "type": "number",
-          "value": "150",
-          "sentence": "We will start by trying Robaxin 150 mg three times daily as needed."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N150",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "taking",
-          "sentence": "He denies taking anything to relieve his pain."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N153",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "falling, however, states",
-          "sentence": "He denies falling, however, he states he turned over his ankle to the outside of his right knee."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N154",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "exercises",
-          "sentence": "He also denies doing strength training exercises."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N163",
-      "flags": [
+          "value": "70",
+          "sentence": "He notes his blood pressure today was 150/70/90 which is pretty high."
+        },
         {
           "field": "assessment",
           "type": "number",
-          "value": "200",
-          "sentence": "The patient's cholesterol levels are elevated at 200 mg/dL."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N164",
-      "flags": [
-        {
-          "field": "assessment",
-          "type": "number",
-          "value": "25",
-          "sentence": "3. High blood pressure: Trend noted in chart; start hydrochlorothiazide 25 mg daily."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N166",
-      "flags": [
-        {
-          "field": "history",
-          "type": "number",
-          "value": "3",
-          "sentence": "Regarding his activity level, the patient reports he exercises 3 times per week, but he is inconsistent."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N167",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "issues",
-          "sentence": "She denies taking Advil or Tylenol due to liver issues."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N188",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "numbness",
-          "sentence": "She denies any numbness or tingling in her toes."
-        }
-      ]
-    },
-    {
-      "sample_id": "aci::D2N197",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "frequency",
-          "sentence": "She denies urinary frequency."
+          "value": "79",
+          "sentence": "Regarding his hypertension, his blood pressure today was 150/79 mmHg, which is elevated."
         }
       ]
     },
@@ -1933,52 +163,274 @@
         {
           "field": "history",
           "type": "denial",
-          "value": "such",
-          "sentence": "She denies any other symptoms such as body aches, sore throat, or sinus pain."
+          "value": "production",
+          "sentence": "She also notes that she has been having a dry cough but denies any phlegm production or fever."
+        },
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "eating",
+          "sentence": "She denies food getting stuck when eating."
         }
       ]
     },
     {
-      "sample_id": "aci::D2N207",
+      "sample_id": "virtassist::D2N175",
       "flags": [
         {
-          "field": "history",
-          "type": "denial",
-          "value": "decreased",
-          "sentence": "He also denies decreased urination."
+          "field": "medications",
+          "type": "number",
+          "value": "500",
+          "sentence": "Patient reports taking metformin 1000 mg daily, which was increased from her previous dose of 500 mg daily."
+        },
+        {
+          "field": "plan",
+          "type": "number",
+          "value": "2",
+          "sentence": "Recheck in 2 weeks."
         }
       ]
     },
     {
-      "sample_id": "virtassist::D2N088",
+      "sample_id": "virtscribe::D2N105",
       "flags": [
         {
-          "field": "history",
-          "type": "denial",
-          "value": "glucose",
-          "sentence": "He denies elevated blood glucose levels since this episode."
+          "field": "medications",
+          "type": "number",
+          "value": "10",
+          "sentence": "Patient reports taking amiodarone 10 mg daily, lisinopril 20 mg daily, simvastatin 20 mg daily, levothyroxine tablet daily."
+        },
+        {
+          "field": "medications",
+          "type": "drug",
+          "value": "amiodarone",
+          "sentence": "Patient reports taking amiodarone 10 mg daily, lisinopril 20 mg daily, simvastatin 20 mg daily, levothyroxine tablet daily."
         }
       ]
     },
     {
-      "sample_id": "virtassist::D2N090",
+      "sample_id": "virtscribe::D2N180",
       "flags": [
         {
           "field": "history",
-          "type": "denial",
-          "value": "being",
-          "sentence": "He denies being admitted to the hospital."
+          "type": "number",
+          "value": "12",
+          "sentence": "This started after her motor vehicle accident on 12/01/20 when she broke her hands."
+        },
+        {
+          "field": "history",
+          "type": "number",
+          "value": "20",
+          "sentence": "This started after her motor vehicle accident on 12/01/20 when she broke her hands."
         }
       ]
     },
     {
-      "sample_id": "virtassist::D2N095",
+      "sample_id": "aci::D2N107",
       "flags": [
         {
           "field": "history",
           "type": "denial",
-          "value": "prior, event",
-          "sentence": "She denies any trauma prior to this event."
+          "value": "episodes",
+          "sentence": "The patient denies any prior episodes of low back pain."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N113",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "prior",
+          "sentence": "She denies any prior history of hepatitis C."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N114",
+      "flags": [
+        {
+          "field": "history",
+          "type": "side",
+          "value": "left",
+          "sentence": "Additionally, she experiences tinnitus and intermittent blurred vision in the left side of her visual field."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N115",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "around",
+          "sentence": "He denies any swelling or bruising around his neck."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N119",
+      "flags": [
+        {
+          "field": "medications",
+          "type": "number",
+          "value": "3",
+          "sentence": "She wakes up at night 2-3 times and needs to use her inhaler as well."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N120",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "incontinence, fecal, incontinence",
+          "sentence": "He denies any weakness, bowel/bladder incontinence, or fecal incontinence."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N122",
+      "flags": [
+        {
+          "field": "plan",
+          "type": "number",
+          "value": "30",
+          "sentence": "This procedure will take approximately 1 hour and 30 minutes."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N123",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "episodes",
+          "sentence": "He denies any choking episodes."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N147",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "onset",
+          "sentence": "He also denies any fever or chills since the onset of his symptoms."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N153",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "related",
+          "sentence": "The patient denies any numbness or tingling in his foot related to his current injury."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N157",
+      "flags": [
+        {
+          "field": "plan",
+          "type": "number",
+          "value": "81",
+          "sentence": "Refill aspirin 81 mg once daily."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N158",
+      "flags": [
+        {
+          "field": "history",
+          "type": "number",
+          "value": "80",
+          "sentence": "Her blood sugars have been between 80-200."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N159",
+      "flags": [
+        {
+          "field": "history",
+          "type": "side",
+          "value": "left",
+          "sentence": "The pain is primarily in the right hand, although she does note some numbness in the left middle finger."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N165",
+      "flags": [
+        {
+          "field": "medications",
+          "type": "drug",
+          "value": "advil",
+          "sentence": "The patient reports she has tried applying ice, wrapping her knees, and taking ibuprofens/Advil."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N167",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "popping, locking, joint",
+          "sentence": "She denied any popping or locking of the joint."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N189",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "procedure",
+          "sentence": "Regarding her symptoms, the patient denies having had any chest pain since the procedure."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N191",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "sleeping",
+          "sentence": "He denies sleeping on it wrong or doing anything unusual yesterday."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N196",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "passing",
+          "sentence": "He denies passing out or having chest pain or trouble breathing along with his elevated blood pressure."
+        }
+      ]
+    },
+    {
+      "sample_id": "aci::D2N204",
+      "flags": [
+        {
+          "field": "history",
+          "type": "denial",
+          "value": "previous",
+          "sentence": "He denies any previous injuries to his knee."
         }
       ]
     },
@@ -1988,85 +440,63 @@
         {
           "field": "history",
           "type": "denial",
-          "value": "taking",
-          "sentence": "She denies taking any medication at this time."
+          "value": "previous, injuries",
+          "sentence": "The patient denies any previous injuries or surgeries related to her left arm."
         }
       ]
     },
     {
-      "sample_id": "virtassist::D2N128",
+      "sample_id": "virtassist::D2N132",
       "flags": [
         {
-          "field": "history",
+          "field": "assessment",
           "type": "denial",
-          "value": "numbness",
-          "sentence": "She denies any numbness or tingling in her hands."
+          "value": "weakness, extremities",
+          "sentence": "She denies any numbness or weakness in her lower extremities."
         }
       ]
     },
     {
-      "sample_id": "virtassist::D2N135",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "palpitations",
-          "sentence": "Cardiovascular: Denies palpitations."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtassist::D2N170",
+      "sample_id": "virtassist::D2N136",
       "flags": [
         {
           "field": "history",
           "type": "denial",
           "value": "such",
-          "sentence": "She denies any other symptoms such as chest pain, shortness of breath, fever, chills, body aches, weight loss, etc."
+          "sentence": "She denies any other joint pains such as elbows or shoulders."
         }
       ]
     },
     {
-      "sample_id": "virtassist::D2N171",
+      "sample_id": "virtassist::D2N174",
       "flags": [
         {
           "field": "history",
           "type": "denial",
-          "value": "fatigue, weight, night, sweats, malaise",
-          "sentence": "Constitutional: Denies fever, chills, fatigue, weight loss, night sweats, and malaise."
+          "value": "such",
+          "sentence": "The patient denies any other joints bothering him such as his elbows, wrists, shoulders."
         }
       ]
     },
     {
-      "sample_id": "virtassist::D2N173",
+      "sample_id": "virtscribe::D2N100",
       "flags": [
         {
           "field": "history",
-          "type": "denial",
-          "value": "postnasal",
-          "sentence": "He denies postnasal drip or pain in his sinuses."
+          "type": "age",
+          "value": "14",
+          "sentence": "The patient is a 14-year-old girl who presents today with her mother for evaluation of mild-to-moderate acne."
         }
       ]
     },
     {
-      "sample_id": "virtscribe::D2N102",
+      "sample_id": "virtscribe::D2N104",
       "flags": [
         {
           "field": "history",
-          "type": "denial",
-          "value": "dysuria",
-          "sentence": "Denies dysuria."
-        }
-      ]
-    },
-    {
-      "sample_id": "virtscribe::D2N140",
-      "flags": [
-        {
-          "field": "history",
-          "type": "denial",
-          "value": "taking",
-          "sentence": "The patient denies taking the prescription for Reglan."
+          "type": "age",
+          "value": "57",
+          "sentence": "Ms. Judy Gomez is a 57-year-old female who presents today for ongoing management of her psoriatic arthritis."
         }
       ]
     },
@@ -2074,10 +504,10 @@
       "sample_id": "virtscribe::D2N144",
       "flags": [
         {
-          "field": "history",
-          "type": "denial",
-          "value": "discussed",
-          "sentence": "He denies having discussed this with his private care physician."
+          "field": "assessment",
+          "type": "number",
+          "value": "10",
+          "sentence": "The patient reports that the pain level is about a 3 out of 10 on a normal day it is around 6. He also states that his leg has been swollen like this since he was last here about two weeks ago."
         }
       ]
     },
@@ -2085,21 +515,21 @@
       "sample_id": "virtscribe::D2N145",
       "flags": [
         {
-          "field": "history",
-          "type": "denial",
-          "value": "onset",
-          "sentence": "She denies any new onset symptoms."
+          "field": "medications",
+          "type": "number",
+          "value": "100",
+          "sentence": "Doxycycline 100 mg tablet, twice daily."
         }
       ]
     },
     {
-      "sample_id": "virtscribe::D2N185",
+      "sample_id": "virtscribe::D2N178",
       "flags": [
         {
           "field": "history",
-          "type": "denial",
-          "value": "urine",
-          "sentence": "The patient denies any blood in her urine."
+          "type": "number",
+          "value": "70",
+          "sentence": "Her blood pressure was 116/70 a couple of weeks ago."
         }
       ]
     }

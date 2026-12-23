@@ -23,9 +23,10 @@ adapter, merged = models / f"adapter_{selected}", models / "merged_16bit"
 full, small = models / "clinical-scribe-f16.gguf", models / f"clinical-scribe-{cfg['export']['quantization']}.gguf"
 
 # Merge into the original 16-bit weights, not the 4-bit ones, to avoid extra rounding error.
-base = AutoModelForCausalLM.from_pretrained(cfg["model"]["name"], dtype=torch.float16)
+source = cfg["export"].get("merge_base", cfg["model"]["name"])
+base = AutoModelForCausalLM.from_pretrained(source, dtype=torch.float16)
 PeftModel.from_pretrained(base, adapter).merge_and_unload().save_pretrained(merged)
-AutoTokenizer.from_pretrained(cfg["model"]["name"]).save_pretrained(merged)
+AutoTokenizer.from_pretrained(source).save_pretrained(merged)
 
 subprocess.run([sys.executable, llama_cpp / "convert_hf_to_gguf.py", merged, "--outfile", full, "--outtype", "f16"], check=True)
 subprocess.run([llama_cpp / "build/bin/llama-quantize", full, small, cfg["export"]["quantization"]], check=True)

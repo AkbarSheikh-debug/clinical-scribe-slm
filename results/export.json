@@ -1,8 +1,8 @@
 {
-  "adapter": "grounded",
+  "adapter": "nolists",
   "file": "clinical-scribe-Q4_K_M.gguf",
   "quantization": "Q4_K_M",
-  "f16_mib": 2950.4,
-  "quantized_mib": 940.4,
+  "f16_mib": 7678.3,
+  "quantized_mib": 2381.6,
   "llama_cpp_commit": "06a0bf6714f1b4192af5a0e7e777dbedd699f95b"
 }

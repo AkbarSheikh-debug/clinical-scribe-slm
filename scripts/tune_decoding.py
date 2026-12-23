@@ -12,7 +12,7 @@ from scribe.metrics import score_row, summarise
 from scribe.utils import ROOT, load_config, read_json, read_jsonl, write_json
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--models", nargs="+", default=["base", "raw", "grounded"])
+parser.add_argument("--models", nargs="+", default=[load_config()["final"]])
 parser.add_argument("--penalties", nargs="+", type=float, default=[1.0, 1.05, 1.1, 1.15])
 parser.add_argument("--window", type=int, default=256)
 args = parser.parse_args()

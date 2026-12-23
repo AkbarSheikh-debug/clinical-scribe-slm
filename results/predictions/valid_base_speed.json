@@ -1,7 +1,7 @@
 {
-  "batch_size": 10,
-  "seconds": 33.5,
-  "output_tokens": 5903,
-  "tokens_per_second_batched": 176.1,
-  "peak_vram_allocated_gib": 3.69
+  "batch_size": 4,
+  "seconds": 132.4,
+  "output_tokens": 8013,
+  "tokens_per_second_batched": 60.5,
+  "peak_vram_allocated_gib": 5.42
 }
